@@ -1,0 +1,75 @@
+\section{Source correspondence and maintenance}\label{sec:source-map}
+
+\subsection{Module map}
+All source paths in references are relative to \code{Rocq-copy/Cyclic}.
+\begin{longtable}{@{}L{0.24\linewidth}L{0.70\linewidth}@{}}
+\toprule
+Source & Responsibility\\
+\midrule
+\endhead
+\code{Relations.v} & Slopes and arcs; first-match lookup; relation insertion,
+union, composition, comparison, and fuelled closure; graph-path relation
+closure and decreasing-diagonal loop tests; three regression examples.\\
+\code{Framework.v} & The \code{THEORY} signature and \code{Make} functor;
+semantic rule obligations; proof-graph data and builders; structural,
+relational, and witness checks; semantic certificates; well-founded descent
+and root soundness.\\
+\code{tex/quickstart.v} & A self-contained addition theory; two unary rules;
+a two-node graph; direct semantic certificate construction; root validity
+and negative regression checks. This file is part of the documentation.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Principal entry points}
+\begin{longtable}{@{}L{0.36\linewidth}L{0.58\linewidth}@{}}
+\toprule
+Purpose & Source declaration\\
+\midrule
+\endhead
+Instantiate an object logic & \rocq{Framework.v}{THEORY}; \rocq{Framework.v}{Make}\\
+Package a local inference & \rocq{Framework.v}{rule_instance}\\
+Execute graph commands & \rocq{Framework.v}{run_script}\\
+Check graph structure & \rocq{Framework.v}{structural_check}\\
+Compose tag relations & \rocq{Relations.v}{relation_compose}\\
+Check closed path relations & \rocq{Relations.v}{relational_trace_check}\\
+Check a fixed routing witness & \rocq{Framework.v}{witness_check}\\
+Run all Boolean checks & \rocq{Framework.v}{raw_check}\\
+Supply semantic evidence & \rocq{Framework.v}{certificate}\\
+Evaluate a certificate & \rocq{Framework.v}{check_certificate}\\
+Well-founded measure & \rocq{Framework.v}{measure_lt_wf}\\
+False-successor descent & \rocq{Framework.v}{certificate_step_decreases}\\
+Root validity & \rocq{Framework.v}{certificate_sound}\\
+Complete integration example & \rocq{tex/quickstart.v}{demo_certificate}\\
+\bottomrule
+\end{longtable}
+
+The tactic \code{finish_cyclic_certificate} closes a root-validity goal by
+applying generic soundness and evaluating the checks. The soundness proof
+depends on semantic
+record fields and the well-founded order, not a separate correctness theorem
+for relation saturation. Integrations requiring raw-check soundness must add
+the reflection bridge described in Section~\ref{sec:certificates}.
+
+\subsection{Documentation layout}
+The master is \code{cyclic.tex}; \code{setup.tex} defines typography and theorem
+environments; \code{cyclic.sty} defines notation and local source links.
+The mathematical sections live in separate inputs, following the structure
+of \code{Rocq-copy/LPL/tex} without importing its files or notation.
+The final PDF is copied beside the master so relative links to sources resolve.
+The local \code{Makefile} keeps auxiliary files and logs in \code{build/} and
+has no deleting cleanup target.
+
+\subsection{Checking correspondence}
+\code{check_manual.py} validates the declarations named by \code{\rocq}
+references, checks included sections and cross-references, detects duplicate
+labels and unfinished markers, and compares source hashes with
+\code{sources.json}. The snapshot covers both core modules and
+\code{quickstart.v}. \code{DECLARATIONS.md} indexes the referenced declarations
+with source-line links. The checker does not typecheck Rocq or prove the
+equivalence of mathematical prose and source.
+
+After code changes, review the relevant interface fields, graph conditions,
+relation representation, fuel computations, transition table, and theorem
+dependencies. Then run \code{make refresh} to explicitly record the updated
+snapshot, \code{make check-rocq} to compile the example, and \code{make} to
+build the reference. Merely refreshing hashes is not a content review.

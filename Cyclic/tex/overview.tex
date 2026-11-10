@@ -1,0 +1,59 @@
+\section{Scope and conventions}\label{sec:overview}
+
+The directory contains two generic modules. \code{Relations.v} implements
+finite tag relations and their composition. \code{Framework.v} provides a
+functor \code{Make} whose parameter supplies an object logic's syntax, semantics,
+tags, and natural-valued ranks. The functor builds graphs, runs executable
+checks, and proves validity from semantic certificates. It does not fix a
+particular sequent calculus or search strategy.
+\sources{\rocq{Relations.v}{slope}, \rocq{Framework.v}{THEORY},
+  \rocq{Framework.v}{Make}}
+
+\paragraph{Two levels of evidence.}
+A graph stores reified labels and proof-bearing rule or axiom instances.
+A Boolean program can compare those labels and inspect the finite edge data;
+it cannot inspect arbitrary semantic predicates or construct their proofs.
+The record \code{certificate} therefore also stores proofs that false nodes
+have suitable false successors and that the supplied witness enforces descent.
+The generic module does not export a function or theorem that turns an
+arbitrary successful \code{raw_check} into this record.
+\sources{\rocq{Framework.v}{rule_instance}, \rocq{Framework.v}{axiom_instance},
+  \rocq{Framework.v}{raw_check}, \rocq{Framework.v}{certificate}}
+
+Object logics may prove their own reflection bridge. For example, LPL has a
+separate certification module that supplies such a bridge. That is an
+integration built on the generic API, rather than an extra theorem of the two
+modules documented here. The example in Section~\ref{sec:examples} constructs
+the generic record directly.
+
+\paragraph{Notation.}
+Write $J\in\Judgments$ for a reified judgment and $w\in\Worlds$ for a world.
+The expression $\holds{w}{J}$ means \code{T.denote J w}; $\Valid(J)$ means
+$\forall w,\holds{w}{J}$. A graph has $n$ nodes indexed by
+$0,\ldots,n-1$, with node label $J_i$ and declared root $J_\ast$.
+Tag identifiers $a,b$ also range over $\N$, but are separate from node indices.
+Their ranks are $\rankf{J}{w}{a}\in\N$.
+An edge $e:i\to j$ carries valid pairs $V_e$ and progressing pairs $P_e$.
+Lists may contain duplicates unless an operation explicitly removes them;
+membership notation ignores multiplicity but does not imply a canonical list
+representation. We write $|xs|$ for length and $xs\cat ys$ for append.
+
+\paragraph{Source correspondence.}
+Definitions below restate the executable code; calculation examples unfold
+definitions. The named soundness results restate the linked Rocq lemmas and
+theorem. References are local and work offline. The checker validates named
+declarations and a source snapshot, not mathematical equivalence between prose
+and code. No external bibliography or Iris package is required.
+
+\paragraph{Boundaries.}
+The generic files prove well-foundedness, countermodel descent, and
+certificate soundness, and contain three small executable relation examples.
+They do not prove relation-algebra
+laws, saturation fuel bounds, raw-check reflection, completeness, or automatic
+witness synthesis. The semantics uses ranks in $\N$, not an arbitrary
+well-founded domain. The final proof uses classical double-negation elimination
+from the standard library; its descent order is built from ordinary natural
+number orders.
+\sources{\rocq{Framework.v}{measure_lt_wf},
+  \rocq{Framework.v}{certificate_step_decreases},
+  \rocq{Framework.v}{certificate_sound}}

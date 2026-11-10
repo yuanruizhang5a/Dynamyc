@@ -1,0 +1,140 @@
+\section{Worked examples and usage}\label{sec:examples}
+
+\subsection{The relation module's regression calculations}
+\begin{example}[Composition carries progress]
+Composing $r=[(0,1,\Stay)]$ with $s=[(1,0,\Decrease)]$ computes
+\[
+ \mathsf{relation\_compose}(r,s)=[(0,0,\Decrease)].
+\]
+The intermediate tag is $1$, while the result has a decreasing diagonal at
+tag $0$.
+\end{example}
+\sources{\rocq{Relations.v}{compose_progress_dominates}}
+
+\begin{example}[A closed path needs progress]
+With both fuels equal to $4$, a single closed path from node $0$ to itself
+with relation $[(3,3,\Decrease)]$ is accepted. Replacing its slope by $\Stay$
+is rejected: repeated composition yields no decreasing diagonal.
+These examples concern \code{Relations.v} alone; a graph backlink from an
+index to itself is independently forbidden by the structural checker.
+\end{example}
+\sources{\rocq{Relations.v}{decreasing_loop_is_accepted},
+  \rocq{Relations.v}{flat_loop_is_rejected}}
+
+\subsection{A complete generic instantiation}
+The companion file \href{run:quickstart.v}{\code{quickstart.v}} imports only
+the standard library and the two generic cyclic modules. It defines a theory
+with $\Worlds=\N$, $\Judgments=\mathsf{unit}$, and unique judgment $\star$:
+\[
+ \holds{n}{\star}\iff n+0=n,\qquad
+ \Tags(\star)=[0],\qquad \rankf{\star}{n}{a}=n.
+\]
+Both comparisons always return true, which is exact for this one-element
+judgment type. Instantiation is simply
+\begin{quote}\small
+\begin{verbatim}
+Module C := Make AdditionTheory.
+Import C.
+\end{verbatim}
+\end{quote}
+\sources{\rocq{tex/quickstart.v}{AdditionTheory}}
+
+The unary \code{peel_rule} has conclusion and premise $\star$, with
+$V=P=[(0,0)]$. Its ordinary validity theorem is immediate from validity of
+its same-labelled premise. The substantive obligation is its counterstep.
+If $n+0\ne n$, then $n$ cannot be zero. For $n=S(m)$, falsity implies
+$m+0\ne m$, since equality at $m$ would give equality at $S(m)$. Thus the
+operation returns world $m<n$ with a false premise and strictly smaller rank.
+It does not assume the universally quantified theorem being proved.
+\sources{\rocq{tex/quickstart.v}{peel_counter},
+  \rocq{tex/quickstart.v}{peel_rule}}
+
+The unary \code{repeat_rule} has the same conclusion and premise, with
+$V=[(0,0)]$ and $P=[]$. It returns the unchanged false world, respecting a
+nonincreasing rank. Both rules are defined transparently with \code{Defined}
+so that their data projections evaluate in the graph checks.
+\sources{\rocq{tex/quickstart.v}{repeat_rule}}
+
+\subsection{Building and checking the cycle}
+The script is
+\begin{quote}\small
+\begin{verbatim}
+run_script tt [ApplyRule 0 peel_rule; AddBacklink 1 0 repeat_rule]
+\end{verbatim}
+\end{quote}
+Applying the first rule creates open node $1$; the second command closes it
+with a backlink to node $0$. The result has two equally labelled nodes and
+the directed cycle
+\[
+ 0\ \xrightarrow{\ (0,0)\text{ decreasing}\ }\ 1
+   \ \xrightarrow{\ (0,0)\text{ staying}\ }\ 0.
+\]
+There are no axiom nodes or open obligations. Both nodes are reachable and
+live. Every closed graph path contains the decreasing edge, so the computed
+loop relations pass the relational test.
+\sources{\rocq{tex/quickstart.v}{demo_build},
+  \rocq{tex/quickstart.v}{demo_graph},
+  \rocq{tex/quickstart.v}{demo_script_succeeds}}
+
+Select tag $0$ at both nodes and set $p_0=0$, $p_1=1$. The edge $0\to1$
+passes because its selected pair progresses. The staying edge $1\to0$ passes
+because $p_0<p_1$. The auxiliary potential may rise on a progressing edge;
+semantic rank is the more significant coordinate of the descent measure.
+The proof of \code{demo_raw_check} evaluates the complete Boolean check.
+\sources{\rocq{tex/quickstart.v}{demo_witness},
+  \rocq{tex/quickstart.v}{demo_raw_check}}
+
+\subsection{Constructing the semantic certificate}
+\code{demo_certificate} supplies each record field directly. The two root
+fields reduce by computation. For false-node liveness, the bounded index is
+either $0$ or $1$, and the length-two path test computes to true. For
+\code{cert_advance}, node $0$ uses \code{peel_counter} and edge $0\to1$;
+node $1$ uses the unchanged world and edge $1\to0$. Finally, every edge is
+one of those two cases, and the propositional witness table checks each one.
+\sources{\rocq{tex/quickstart.v}{demo_certificate}}
+
+The resulting theorem is
+\begin{quote}\small
+\begin{verbatim}
+Theorem addition_zero_from_cycle : forall n : nat, n + 0 = n.
+Proof.
+  exact (certificate_sound demo_certificate demo_raw_check).
+Qed.
+\end{verbatim}
+\end{quote}
+This example demonstrates the generic certificate API without an object-logic
+reflection bridge. The complete source includes all rule and certificate
+proofs; the graph and raw-check equation alone would not suffice to call
+\code{certificate_sound}.
+\sources{\rocq{tex/quickstart.v}{addition_zero_from_cycle}}
+
+\subsection{Negative checks and common mistakes}
+The companion source also verifies these calculations:
+\begin{itemize}
+\item With tag $0$ selected everywhere but both potentials zero,
+\code{witness_check} rejects the example. The staying backlink requires a
+strict potential decrease even though another edge in the cycle progresses.
+\item \code{structural_check (start_graph tt)} is false because its root is
+still open.
+\item Adding a backlink from node $0$ to itself returns \code{None}, even
+with a unary matching rule.
+\item A script first applying a rule at absent index $9$ fails and leaves the
+initial graph in place. A later otherwise applicable command is ignored.
+\end{itemize}
+\sources{\rocq{tex/quickstart.v}{flat_witness_is_rejected},
+  \rocq{tex/quickstart.v}{open_root_is_rejected},
+  \rocq{tex/quickstart.v}{self_backlink_is_rejected},
+  \rocq{tex/quickstart.v}{script_failure_is_sticky}}
+
+For larger integrations, first verify the ordered premise labels, edge tag
+membership, and builder success. Next inspect liveness and the four witness
+cases, especially staying edges. A false Boolean result signals a rejected
+candidate, not semantic invalidity of its root. Successful compilation of
+the example verifies this specific instance; it is not a completeness test.
+
+\subsection{Reproducing the example}
+From \code{Rocq-copy/Cyclic/tex}, run \code{make check-rocq}. This first builds
+the two core modules through the parent Makefile, then compiles the companion
+with logical mapping \code{-Q ../.. CyclistRocq}. The compilation log and
+example proof artifacts are kept in \code{build/}. The command also prints
+the assumptions of \code{addition_zero_from_cycle} for inspection.

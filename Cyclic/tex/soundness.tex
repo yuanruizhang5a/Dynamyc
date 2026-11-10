@@ -1,0 +1,127 @@
+\section{Soundness by well-founded descent}\label{sec:soundness}
+
+\subsection{The two-phase measure}
+\begin{definition}[Descent measure]
+The type \code{descent_measure} has constructors
+$\mathsf{BeforeTrace}(p)$ and $\mathsf{FollowingTrace}(s,p)$, for natural
+numbers $s,p$. Their encodings are
+\[
+ E(\mathsf{BeforeTrace}(p))=(1,(p,0)),\qquad
+ E(\mathsf{FollowingTrace}(s,p))=(0,(s,p)).
+\]
+\end{definition}
+\sources{\rocq{Framework.v}{descent_measure}, \rocq{Framework.v}{encode_measure}}
+
+The source defines \code{pair_lex} as the strict lexicographic product of $<$
+with itself, and \code{encoded_lex} as the strict lexicographic product of
+$<$ with \code{pair_lex}. The relation \code{measure_lt x y} means
+$E(x)<_{\mathrm{lex}}E(y)$. We abbreviate the nested tuple $(q,(s,p))$ by
+$(q,s,p)$ when displaying comparisons.
+\sources{\rocq{Framework.v}{pair_lex}, \rocq{Framework.v}{encoded_lex},
+  \rocq{Framework.v}{measure_lt}}
+
+\begin{lemma}[Well-founded measure order]\label{lem:wf}
+The relation \code{measure_lt} is well founded.
+\end{lemma}
+\sources{\rocq{Framework.v}{measure_lt_wf}}
+\begin{proof}
+The natural-number strict order is well founded. Two applications of
+well-foundedness of strict lexicographic products give well-foundedness on
+the encoded tuples. Pulling that order back along $E$ preserves
+well-foundedness; injectivity of $E$ is not needed.
+\end{proof}
+
+For a certificate $c$, node $i$, and world $w$, \code{combined_measure} chooses
+\[
+ M_c(i,w)=
+ \begin{cases}
+ \mathsf{BeforeTrace}(p_i),&t_i=\None,\\
+ \mathsf{FollowingTrace}(\rankf{J_i}{w}{a},p_i),&t_i=\Some{a}.
+ \end{cases}
+\]
+The leading coordinate makes selecting a tag a strict decrease even if its
+initial semantic rank is large. After selection, rank is more significant
+than auxiliary potential.
+\sources{\rocq{Framework.v}{combined_measure}}
+
+\subsection{Every false node has a smaller false successor}
+\begin{lemma}[Countermodel descent]\label{lem:step}
+For a certificate $c$, if $i<n$ and $\neg\holds{w}{J_i}$, one can select
+$j<n$ and $w'$ satisfying
+\[
+ \neg\holds{w'}{J_j}\quad\text{and}\quad
+ M_c(j,w')<_{\mathsf{measure}}M_c(i,w).
+\]
+The source statement returns these data in a dependent sum.
+\end{lemma}
+\sources{\rocq{Framework.v}{certificate_step_decreases}}
+
+\begin{proof}
+Use \code{cert_advance} to select a false successor $(j,w')$ and a respected
+edge $e:i\to j$. Since the successor is false and bounded,
+\code{cert_false_live} gives $\live_g(j)=\mathsf{true}$. Thus
+\code{cert_trace_transition} applies. Consider its four cases.
+\begin{enumerate}
+\item If neither endpoint selects a tag, $p_j<p_i$, so
+$(1,p_j,0)<_{\mathrm{lex}}(1,p_i,0)$.
+\item If the source selects no tag and the target selects $b$, the leading
+coordinate decreases: $(0,\rankf{J_j}{w'}{b},p_j)
+<_{\mathrm{lex}}(1,p_i,0)$.
+\item Selecting a tag at the source and none at the target is forbidden.
+\item If both select tags $a,b$, the transition supplies $(a,b)\in V_e$ and
+either $(a,b)\in P_e$ or $p_j<p_i$. In the first case, edge respect gives
+strict semantic rank decrease. In the second, it gives nonincrease of rank;
+if rank strictly decreases the comparison is immediate, and if it is equal
+the potential comparison supplies strict decrease in the final coordinate.
+\end{enumerate}
+In every permitted case the measure strictly decreases while falsity is
+preserved.
+\end{proof}
+
+The liveness premise is required at the \emph{successor}. This is why witness
+conditions can be skipped on edges into nonlive regions: the certificate's
+semantic evidence ensures that a false successor never lies there.
+
+\subsection{The generic theorem}
+\begin{theorem}[Certificate soundness]\label{thm:soundness}
+For every \code{certificate} $c$,
+\[
+ \mathsf{check\_certificate}(c)=\mathsf{true}
+   \implies \Valid(c.\mathit{graph}.\mathit{root}).
+\]
+\end{theorem}
+\sources{\rocq{Framework.v}{certificate_sound}}
+
+\begin{proof}
+As discussed in Section~\ref{sec:certificates}, the proof uses the certificate
+fields and discards the Boolean premise. By well-founded induction on $m$,
+prove that no bounded false node-world pair has measure $m$:
+\[
+ \forall i,w,\quad i<n\ \land\ M_c(i,w)=m\ \land\
+       \neg\holds{w}{J_i}\quad\implies\quad\mathsf{False}.
+\]
+If such a pair existed, Lemma~\ref{lem:step} would give a false bounded pair
+of smaller measure, contradicting the induction hypothesis.
+
+Fix an arbitrary root world $w$. The root bound gives $0<n$, and the root
+equality identifies $J_0$ with $J_\ast$. Hence a false root would be a false
+bounded pair, which the induction excludes. Classical double-negation
+elimination concludes $\holds{w}{J_\ast}$. Since $w$ was arbitrary, the root
+is valid. No infinite path or infinite sequence of worlds is constructed.
+\end{proof}
+
+\paragraph{Convenience tactic.}
+Within the instantiated framework,
+\code{finish_cyclic_certificate cert} applies \code{certificate_sound cert}
+and solves its Boolean premise using \code{vm_compute; reflexivity}.
+It requires an already constructed certificate and a goal convertible to its
+root validity. It does not discover a graph, choose tags, or prove the
+semantic record fields. Large closure computations may dominate this final
+evaluation.
+
+\paragraph{Trust scope.}
+The descent proof in \code{Framework.v} uses standard-library well-founded
+orders and \code{NNPP}. Each supplied theory, local rule proof, and certificate
+can bring additional assumptions; inspect the resulting theorem with Rocq's
+\code{Print Assumptions} in that instance. Boolean testing and source-name
+checks are useful validation steps but do not replace those proof terms.

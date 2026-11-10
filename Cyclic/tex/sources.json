@@ -1,0 +1,591 @@
+{
+  "format_version": 1,
+  "description": "Reviewed Cyclic framework reference source snapshot; SHA-256 of Rocq sources.",
+  "files": {
+    "Cyclic/Framework.v": "b9f93e89931a196bb1d2f7649f240cb65920ed972fa02a2ae4af46a2e7a3ce02",
+    "Cyclic/Relations.v": "85f1f25747e3eb661f24f50b6a9e6aae3cbcb173169bb7bfb6d06ac7addeb90f",
+    "Cyclic/tex/quickstart.v": "d48fbf66e380311544946939ffff1559ac3ab07116ad90890a36c564647cf548"
+  },
+  "references": [
+    {
+      "file": "Framework.v",
+      "declaration": "Make",
+      "line": 45
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "Sequent",
+      "line": 22
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "THEORY",
+      "line": 14
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "Valid",
+      "line": 57
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "all_graph_tags",
+      "line": 467
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "all_nodes_wfb_from",
+      "line": 397
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "all_reachableb",
+      "line": 419
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "axiom_instance",
+      "line": 127
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "base_relations_from",
+      "line": 457
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "begin_build",
+      "line": 296
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "build_state",
+      "line": 290
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "certificate",
+      "line": 576
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "certificate_sound",
+      "line": 718
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "certificate_step_decreases",
+      "line": 677
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "check_certificate",
+      "line": 621
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "combined_measure",
+      "line": 666
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "command",
+      "line": 284
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "descent_measure",
+      "line": 626
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "edge_at",
+      "line": 341
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "edge_info",
+      "line": 76
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "edge_info_wfb",
+      "line": 350
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "edge_witnessb",
+      "line": 548
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "encode_measure",
+      "line": 632
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "encoded_lex",
+      "line": 643
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "execute",
+      "line": 301
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "expand_seen",
+      "line": 407
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "fresh_ids",
+      "line": 186
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "graph",
+      "line": 149
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "graph_add_axiom",
+      "line": 208
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "graph_add_backlink",
+      "line": 257
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "graph_apply_rule",
+      "line": 231
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "graph_path_fuel",
+      "line": 478
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "has_path_of_length",
+      "line": 489
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "holds",
+      "line": 54
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "identity_pairs",
+      "line": 82
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "label_at",
+      "line": 166
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "liveb",
+      "line": 497
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "measure_lt",
+      "line": 648
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "measure_lt_wf",
+      "line": 653
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "node",
+      "line": 142
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "node_at",
+      "line": 161
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "node_edges",
+      "line": 320
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "node_kind",
+      "line": 135
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "node_wfb",
+      "line": 374
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "open_premise",
+      "line": 193
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "option_tag_wfb",
+      "line": 509
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "pair_eqb",
+      "line": 63
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "pair_lex",
+      "line": 639
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "pair_mem",
+      "line": 67
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "path_of_edges",
+      "line": 437
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "premise",
+      "line": 98
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "premises_valid",
+      "line": 104
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "raw_check",
+      "line": 570
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "reachable_fuel",
+      "line": 411
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "relation_fuel",
+      "line": 473
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "relational_check",
+      "line": 483
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "replace_nth",
+      "line": 173
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "respects_edge",
+      "line": 87
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "rule_instance",
+      "line": 109
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "run_script",
+      "line": 316
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "sequent_of",
+      "line": 51
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "start_graph",
+      "line": 155
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "structural_check",
+      "line": 426
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "successors",
+      "line": 333
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "tag_mem",
+      "line": 345
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "tag_pair",
+      "line": 60
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "targets_wfb_from",
+      "line": 360
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "trace_transition",
+      "line": 521
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "trace_transitionb",
+      "line": 534
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "trace_witness",
+      "line": 502
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "witness_check",
+      "line": 566
+    },
+    {
+      "file": "Framework.v",
+      "declaration": "witness_edges_from",
+      "line": 555
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "add_path",
+      "line": 124
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "arc",
+      "line": 23
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "arc_key_eqb",
+      "line": 29
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "compose_from",
+      "line": 56
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "compose_paths",
+      "line": 128
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "compose_progress_dominates",
+      "line": 170
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "decreasing_loop_is_accepted",
+      "line": 177
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "flat_loop_is_rejected",
+      "line": 185
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "has_decreasing_diagonal",
+      "line": 98
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "loop_relation_ok",
+      "line": 160
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "option_slope_eqb",
+      "line": 73
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "path_close_once",
+      "line": 135
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "path_closure",
+      "line": 151
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "path_mem",
+      "line": 118
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "path_relation",
+      "line": 107
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "path_relation_eqb",
+      "line": 113
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "path_set_eqb",
+      "line": 147
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "put_arc",
+      "line": 42
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "relation_close_once",
+      "line": 87
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "relation_closure",
+      "line": 90
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "relation_compose",
+      "line": 68
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "relation_eqb",
+      "line": 80
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "relation_union",
+      "line": 53
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "relational_trace_check",
+      "line": 165
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "slope",
+      "line": 7
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "slope_at",
+      "line": 33
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "slope_compose",
+      "line": 21
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "slope_eqb",
+      "line": 9
+    },
+    {
+      "file": "Relations.v",
+      "declaration": "slope_join",
+      "line": 15
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "AdditionTheory",
+      "line": 8
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "addition_zero_from_cycle",
+      "line": 126
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "demo_build",
+      "line": 72
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "demo_certificate",
+      "line": 88
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "demo_graph",
+      "line": 75
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "demo_raw_check",
+      "line": 84
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "demo_script_succeeds",
+      "line": 81
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "demo_witness",
+      "line": 77
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "flat_witness_is_rejected",
+      "line": 136
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "open_root_is_rejected",
+      "line": 140
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "peel_counter",
+      "line": 36
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "peel_rule",
+      "line": 46
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "repeat_rule",
+      "line": 58
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "script_failure_is_sticky",
+      "line": 150
+    },
+    {
+      "file": "tex/quickstart.v",
+      "declaration": "self_backlink_is_rejected",
+      "line": 143
+    }
+  ]
+}

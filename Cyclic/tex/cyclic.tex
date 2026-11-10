@@ -1,0 +1,47 @@
+\documentclass[10pt,a4paper]{article}
+\input{setup}
+\title{\bfseries The Cyclic Framework Reference\\[0.4em]
+  \large Generic proof graphs and semantic certificates in Rocq}
+\author{The \texttt{Rocq-copy/Cyclic} development}
+\date{Source snapshot: 10 November 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+This manual presents the generic cyclic-proof infrastructure in
+\texttt{Rocq-copy/Cyclic}. It presents the object-logic interface, immutable
+proof-graph builders, two-slope relation algebra, structural and trace checks,
+proof-carrying certificates, and the well-founded descent proof of root validity.
+The organization follows \texttt{Rocq-copy/LPL/tex}: separate mathematical
+sections, a local notation package, and checked references to source declarations.
+The distinction between Boolean acceptance and semantic evidence is explicit:
+the generic soundness theorem consumes a certificate whose semantic obligations
+have already been proved. A complete, compilable two-node example illustrates
+how these obligations are supplied.
+\end{abstract}
+\vfill
+\noindent\textbf{Reading guide.}
+Sections~\ref{sec:theory} and~\ref{sec:graphs} describe the integration interface.
+Sections~\ref{sec:relations} and~\ref{sec:checking} specify the executable checks.
+Sections~\ref{sec:certificates} and~\ref{sec:soundness} explain the semantic proof.
+Section~\ref{sec:examples} gives executable examples and rejected cases.
+Appendix~\ref{sec:source-map} maps the presentation to the source.
+\clearpage
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+\input{overview}
+\input{theory}
+\input{graphs}
+\input{relations}
+\input{checking}
+\input{certificates}
+\input{soundness}
+\input{examples}
+\appendix
+\input{source-map}
+\end{document}

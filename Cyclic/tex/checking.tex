@@ -1,0 +1,140 @@
+\section{Executable graph checks}\label{sec:checking}
+
+\subsection{Local structure}
+The edge check \code{edge_info_wfb} requires that every $(a,b)\in V_e$ has
+$a\in\Tags(\mathit{source})$ and $b\in\Tags(\mathit{target})$, and that every
+member of $P_e$ occurs in $V_e$. It imposes no uniqueness condition.
+\sources{\rocq{Framework.v}{tag_mem}, \rocq{Framework.v}{edge_info_wfb}}
+
+\code{targets_wfb_from} traverses target indices and premises in lockstep.
+Both lists must end together. At each position it checks the target bound,
+equality of its label with the premise judgment, and edge well-formedness
+between the source label and that premise judgment.
+\sources{\rocq{Framework.v}{targets_wfb_from}}
+
+\code{node_wfb g index n} rejects open nodes. An axiom must match its
+conclusion. A rule must match its conclusion and pass the ordered target test.
+A backlink must match its rule conclusion, have a different target index,
+pass \code{backlink_eqb} against the companion label, have exactly one premise,
+and pass target bounds, premise-label equality, and edge well-formedness.
+\code{all_nodes_wfb_from g 0 nodes} supplies the corresponding list index to
+each node check. Nothing checks that rule or axiom names are unique.
+\sources{\rocq{Framework.v}{node_wfb}, \rocq{Framework.v}{all_nodes_wfb_from}}
+
+\subsection{Reachability and root consistency}
+One reachability round is
+\[
+ \mathsf{expandSeen}(g,S)=\mathsf{nodup}
+   \left(S\cat\mathop{\mathsf{concat}}_{i\in S}\mathsf{successors}(g,i)\right).
+\]
+\code{reachable_fuel} iterates this expansion. For $n$ stored nodes,
+\code{all_reachableb} starts from $[0]$, expands $n$ times, and checks that
+every index in $[0,\ldots,n-1]$ occurs in the result.
+\sources{\rocq{Framework.v}{expand_seen}, \rocq{Framework.v}{reachable_fuel},
+  \rocq{Framework.v}{all_reachableb}}
+
+\code{structural_check g} requires a nonempty node list, agreement of node
+zero's label with $J_\ast$ under \code{judgment_eqb}, all local node checks,
+and whole-graph reachability. Unreachable closed nodes are rejected along
+with unreachable open nodes. The reachability routine alone does not validate
+indices; the local target checks supply that requirement.
+\sources{\rocq{Framework.v}{structural_check}}
+
+\subsection{Extracting the relation problem}
+For each edge $e:i\to j$, \code{path_of_edges} builds a path relation $(i,j,r_e)$
+with one arc for each pair $(a,b)$ in $V_e$:
+\[
+ r_e(a,b)\text{ is represented with slope }
+ \begin{cases}
+ \Decrease,&(a,b)\in P_e,\\
+ \Stay,&\text{otherwise}.
+ \end{cases}
+\]
+The implementation maps the valid-pair list without deduplicating it.
+\code{base_relations_from 0 nodes} enumerates all edges of all nodes, rather
+than only edges discovered from the root.
+\sources{\rocq{Framework.v}{path_of_edges},
+  \rocq{Framework.v}{base_relations_from}}
+
+Let $d$ be the number of distinct tag identifiers across all labels and $n$ the
+node count. The chosen fuels are
+\[
+ F_r=1+3^{d^2},\qquad F_p=1+n^2 F_r.
+\]
+\code{relational_check g} calls the relation checker with path fuel $F_p$
+and tag fuel $F_r$. The factor $3^{d^2}$ corresponds to absent, staying, or
+decreasing entries of a canonical relation over $d$ tags; path relations also
+carry two node endpoints. The generic files do not prove saturation at these
+bounds. Their definitions permit exponential resource use as the tag space
+grows, though equality tests may stop closure early.
+\sources{\rocq{Framework.v}{all_graph_tags}, \rocq{Framework.v}{relation_fuel},
+  \rocq{Framework.v}{graph_path_fuel}, \rocq{Framework.v}{relational_check}}
+
+\subsection{Liveness and finite witnesses}
+\begin{definition}[Executable liveness]
+\code{has_path_of_length g k i} tests whether a path of exactly $k$ edges
+starts at $i$ and ends at a bounded index. At $k=0$ it tests $i<n$; otherwise
+it recursively searches the successors. Define
+\[
+ \live_g(i)=\mathsf{has\_path\_of\_length}(g,n,i).
+\]
+\end{definition}
+\sources{\rocq{Framework.v}{has_path_of_length}, \rocq{Framework.v}{liveb}}
+
+In a graph with bounded edges, such a path repeats a node, so a live node can
+reach a cycle. It need not itself lie on a cycle. On a finite acyclic graph
+every node is nonlive. This is the graph interpretation of the test, not a
+separately proved characterization in the generic module.
+
+A \code{trace_witness} supplies functions $t:\N\to\mathsf{option}(\N)$ and
+$p:\N\to\N$. Only finitely many node indices are inspected. $t_i$ is an
+optional selected tag, and $p_i$ an auxiliary potential. The function
+\code{option_tag_wfb} requires a selected tag to belong to the label at a
+\emph{live} node; it imposes no condition at a nonlive node.
+\sources{\rocq{Framework.v}{trace_witness}, \rocq{Framework.v}{option_tag_wfb}}
+
+\begin{definition}[Witness transition]\label{def:transition}
+The proposition \code{trace_transition tw i j e} has these four cases:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$t_i$ & $t_j$ & Required condition\\
+\midrule
+$\None$ & $\None$ & $p_j<p_i$\\
+$\None$ & $\Some{b}$ & $\mathsf{True}$\\
+$\Some{a}$ & $\None$ & $\mathsf{False}$\\
+$\Some{a}$ & $\Some{b}$ & $(a,b)\in V_e\ \land\ ((a,b)\in P_e\ \lor\ p_j<p_i)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definition}
+\sources{\rocq{Framework.v}{trace_transition},
+  \rocq{Framework.v}{trace_transitionb}}
+
+\code{trace_transitionb} implements this table using Boolean membership and
+natural-number comparisons. \code{edge_witnessb} applies it only if the
+\emph{target} is live; edges into nonlive regions pass automatically.
+\code{witness_edges_from} checks tag availability at every node and the
+applicable transitions on all its edges. \code{witness_check} starts this
+scan at node index zero.
+\sources{\rocq{Framework.v}{edge_witnessb},
+  \rocq{Framework.v}{witness_edges_from}, \rocq{Framework.v}{witness_check}}
+
+A single selected tag and potential are fixed per node, uniformly across
+outgoing edges and semantic worlds. This witness format may therefore be more
+restrictive than choices depending on the path history. An all-\code{None}
+witness passes on a structurally valid finite acyclic graph, since it has no
+live targets; it cannot support a live cycle, since that would require
+strictly decreasing natural potentials around the cycle.
+
+\subsection{Combined acceptance}
+The executable entry point is
+\[
+ \mathsf{rawCheck}(g,tw)=
+ \mathsf{structuralCheck}(g)\land\mathsf{relationalCheck}(g)
+                         \land\mathsf{witnessCheck}(g,tw).
+\]
+This equation describes Boolean acceptance. No theorem in these two modules
+alone states $\mathsf{rawCheck}(g,tw)=\mathsf{true}\implies\Valid(J_\ast)$
+for arbitrary graphs and arbitrary \code{THEORY} implementations.
+\sources{\rocq{Framework.v}{raw_check}}

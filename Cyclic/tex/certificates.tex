@@ -1,0 +1,72 @@
+\section{Proof-carrying certificates}\label{sec:certificates}
+
+\subsection{Data and semantic fields}
+A \code{certificate} packages a graph $g$ and witness $tw$ with five semantic
+obligations. Here $n=|g.\mathit{nodes}|$ and $J_i=\mathsf{label\_at}(g,i)$.
+\begin{enumerate}
+\item \code{cert_root_bound}: $0<n$.
+\item \code{cert_root_label}: $J_0=J_\ast$, as propositional equality in Rocq,
+not just a successful Boolean comparison.
+\item \code{cert_false_live}: for every $i<n$ and world $w$,
+\[
+ \neg\holds{w}{J_i}\implies\live_g(i)=\mathsf{true}.
+\]
+\item \code{cert_advance}: for every $i<n$ and false world $w$, return an
+index $j$, world $w'$, and edge metadata $e$ with
+\[
+ \mathsf{edge\_at}(g,i,j,e),\quad j<n,\quad
+ \neg\holds{w'}{J_j},\quad
+ \mathsf{respects\_edge}(J_i,J_j,w,w',e).
+\]
+This is a dependent sum in \code{Type}, with the conjunction of properties
+in its proof component.
+\item \code{cert_trace_transition}: every graph edge $e:i\to j$ whose target
+satisfies $\live_g(j)=\mathsf{true}$ obeys
+\code{trace_transition tw i j e}.
+\end{enumerate}
+\sources{\rocq{Framework.v}{certificate}}
+
+The record does not store a proof of \code{structural_check},
+\code{relational_check}, \code{witness_check}, or \code{build_ok}. Instead,
+\code{check_certificate c} computes \code{raw_check} on its stored graph and
+witness. It cannot inspect the record's semantic proofs. Those proofs have
+already been checked by the Rocq kernel at record construction.
+\sources{\rocq{Framework.v}{check_certificate}}
+
+\subsection{How an object logic supplies the bridge}
+A reusable object-logic certification module can discharge these fields from
+Boolean acceptance, provided it proves the necessary reflection facts.
+The usual construction has the following mathematical steps.
+\begin{enumerate}
+\item Reflect root and label checks into actual equalities, and reflect target
+bounds and ordered premise correspondence.
+\item Exclude false axiom nodes with their stored validity proofs. Open nodes
+are rejected structurally. At rule and backlink nodes, use
+\code{rule_counter_step}, then transport the returned premise and edge facts
+to the selected graph successor.
+\item Iterate false-successor existence for $n$ steps to show that every false
+node is live. Only finite iteration is needed for the definition of
+\code{liveb}.
+\item Reflect Boolean witness membership and comparison tests into the
+propositional transition obligations.
+\end{enumerate}
+These are obligations for an integration; this list is not an additional
+generic theorem. In particular, comparison reflection cannot be obtained from
+\code{THEORY} alone because its signature supplies no such laws.
+
+\subsection{Which evidence the soundness proof uses}
+The proof of \code{certificate_step_decreases} uses \code{cert_advance},
+then \code{cert_false_live} at the returned false successor, and finally
+\code{cert_trace_transition} on that edge. It does not inspect node payloads
+or the relational closure. The final theorem uses the two root fields to
+specialize descent to node zero.
+\sources{\rocq{Framework.v}{certificate_step_decreases},
+  \rocq{Framework.v}{certificate_sound}}
+
+Consequently, the semantic fields already imply root validity. The source
+theorem is presented with the premise \code{check_certificate c = true}, but
+its proof starts with \code{intros _ w}, discarding this premise. This is a
+property of a proof-carrying record, not a theorem that arbitrary raw graphs
+are valid. A client must still construct the semantic record before applying
+that theorem. The public tactic additionally evaluates the complete Boolean
+check, as described in Section~\ref{sec:soundness}.

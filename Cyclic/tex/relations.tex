@@ -1,0 +1,128 @@
+\section{The executable relation algebra}\label{sec:relations}
+
+\subsection{Slopes and list representation}
+\begin{definition}[Slopes and arcs]
+The type \code{slope} has two values, $\Stay$ and $\Decrease$.
+Both \code{slope_join} and \code{slope_compose} use the operation
+\[
+\begin{array}{c|cc}
+ \sqcup & \Stay & \Decrease\\\hline
+ \Stay & \Stay & \Decrease\\
+ \Decrease & \Decrease & \Decrease
+\end{array}
+\]
+An \code{arc} stores a source tag, a target tag, and a slope. A relation is a
+list of arcs, not a separate abstract datatype.
+\end{definition}
+\sources{\rocq{Relations.v}{slope}, \rocq{Relations.v}{slope_eqb},
+  \rocq{Relations.v}{slope_join}, \rocq{Relations.v}{slope_compose},
+  \rocq{Relations.v}{arc}}
+
+An arc with slope $\Stay$ expresses nonincrease, not necessarily equality.
+A composed arc is decreasing when either constituent is decreasing, matching
+composition of $\leq$ and $<$ inequalities along compatible tags.
+
+\code{arc_key_eqb} compares only endpoints. \code{slope_at r a b} returns the
+slope of the \emph{first} matching arc or \code{None}. \code{put_arc x r}
+updates the first matching key by joining slopes; if none exists it appends
+$x$. Thus $\Decrease$ dominates when inserting two contributions for the same
+key. Existing later duplicates are not removed.
+\sources{\rocq{Relations.v}{arc_key_eqb}, \rocq{Relations.v}{slope_at},
+  \rocq{Relations.v}{put_arc}}
+
+For duplicate-free endpoint keys, a relation can be viewed as a partial map
+$\N^2\rightharpoonup\{\Stay,\Decrease\}$.
+The executable list operations have that intended map behavior on such inputs.
+Arbitrary hand-built lists can contain conflicting duplicate keys, in which
+case first-match lookup matters. The module does not define or prove a
+canonical-form invariant for all inputs.
+
+\subsection{Union, composition, and equality}
+\code{relation_union r s} starts from $r$ and inserts the arcs of $s$ from left
+to right using \code{put_arc}. For an arc $x:a\to b$,
+\code{compose_from x s} traverses $s$ and inserts a contribution
+$a\to c$ for every $y:b\to c$, with slope
+$x.\mathit{slope}\sqcup y.\mathit{slope}$.
+\code{relation_compose r s} accumulates these contributions for all $x$ in $r$.
+Its orientation is $r$ first, then $s$.
+\sources{\rocq{Relations.v}{relation_union}, \rocq{Relations.v}{compose_from},
+  \rocq{Relations.v}{relation_compose}}
+
+On the partial-map reading, these calculations have the form
+\[
+ (r;s)(a,c)=\mathop{\bigsqcup}_{b:\ r(a,b),\,s(b,c)\text{ defined}}
+       \bigl(r(a,b)\sqcup s(b,c)\bigr),
+\]
+with an absent result if there is no matching intermediate tag. Alternative
+paths for the same endpoints are joined, so one decreasing path dominates
+staying alternatives in the stored result.
+
+\code{relation_eqb} compares the lookup results at every endpoint key
+occurring in $r\cat s$. It uses \code{option_slope_eqb} and ignores list order
+when lookup values agree; it is not literal list equality. Conflicting
+duplicates still affect the first-match lookup values.
+\sources{\rocq{Relations.v}{option_slope_eqb}, \rocq{Relations.v}{relation_eqb}}
+
+\subsection{Fuelled relation closure}
+One round computes
+\[
+ C(r)=r\cup(r;r).
+\]
+\code{relation_closure fuel r} returns $r$ at zero fuel. Otherwise it computes
+$r'=C(r)$; if \code{relation_eqb r r'} is true it returns $r$, and otherwise
+recurses on $r'$ with one less unit of fuel. There is no separate flag saying
+whether a fixed point was reached. There are no inserted identity arcs: this
+is closure of positive-length compositions, not reflexive closure.
+\sources{\rocq{Relations.v}{relation_close_once},
+  \rocq{Relations.v}{relation_closure}}
+
+\code{has_decreasing_diagonal r} scans the stored arcs for any
+$(a,a,\Decrease)$. It examines the list directly, rather than consulting
+\code{slope_at}; this is another reason to keep the list representation in
+mind for malformed inputs.
+\sources{\rocq{Relations.v}{has_decreasing_diagonal}}
+
+\subsection{Path relations and their closure}
+A \code{path_relation} is $(i,j,r)$: source and target \emph{node indices}
+together with a relation between \emph{tags}. These two endpoint spaces are
+distinct. \code{path_relation_eqb} compares the node endpoints and uses
+\code{relation_eqb} for $r$. \code{path_mem} tests this equality, and
+\code{add_path} prepends a path only when no equal path is already present.
+\sources{\rocq{Relations.v}{path_relation},
+  \rocq{Relations.v}{path_relation_eqb}, \rocq{Relations.v}{path_mem},
+  \rocq{Relations.v}{add_path}}
+
+\code{compose_paths (i,j,r) (j',k,s)} returns
+\code{Some (i,k,relation_compose r s)} exactly when $j=j'$; otherwise it returns
+\code{None}. Composable node endpoints can yield an empty tag relation.
+\sources{\rocq{Relations.v}{compose_paths}}
+
+\code{path_close_once ps} starts with $ps$, composes every pair from the
+\emph{original} $ps$, and adds each new result. Newly added results take part
+in composition only in later rounds. Paths with the same node endpoints but
+different tag relations remain separate entries; they are not unioned together.
+\code{path_set_eqb} tests mutual membership, ignoring multiplicity.
+\code{path_closure} has the same zero-fuel and early-stopping structure as
+relation closure and likewise inserts no zero-length identity paths.
+\sources{\rocq{Relations.v}{path_close_once}, \rocq{Relations.v}{path_set_eqb},
+  \rocq{Relations.v}{path_closure}}
+
+\subsection{The relational loop test}
+\code{loop_relation_ok tag_fuel (i,j,r)} returns true for $i\ne j$.
+For a closed path $i=j$, it requires
+\[
+ \mathsf{has\_decreasing\_diagonal}
+       (\mathsf{relation\_closure}(\mathit{tagFuel},r))=\mathsf{true}.
+\]
+Thus a decreasing diagonal may emerge after composing the tag relation with
+itself; it need not be present in the original single traversal.
+\sources{\rocq{Relations.v}{loop_relation_ok}}
+
+Finally, \code{relational_trace_check path_fuel tag_fuel base} requires this
+test for every path in \code{path_closure path_fuel base}. An empty path set
+passes vacuously; a closed path with an empty tag relation fails. At arbitrary
+caller-supplied fuel this tests only the computed approximation. The source
+contains executable definitions and regression examples, rather than a theorem
+that this test alone implies semantic soundness or a general infinite-trace
+condition.
+\sources{\rocq{Relations.v}{relational_trace_check}}

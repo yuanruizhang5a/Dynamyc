@@ -1,0 +1,92 @@
+\section{The object-logic interface}\label{sec:theory}
+
+\subsection{Syntax, semantics, and comparison}
+\code{THEORY} supplies the following signature.
+\begin{center}
+\begin{tabular}{@{}L{0.28\linewidth}L{0.65\linewidth}@{}}
+\toprule
+Field & Type and role\\
+\midrule
+\code{World} & Type of semantic states.\\
+\code{Judgment} & Type of executable labels stored at graph nodes.\\
+\code{judgment_eqb} & $\Judgments\to\Judgments\to\mathsf{bool}$;
+comparison for conclusions and ordered premise labels.\\
+\code{backlink_eqb} & $\Judgments\to\Judgments\to\mathsf{bool}$;
+additional comparison for a backlink and its companion.\\
+\code{denote} & $\Judgments\to(\Worlds\to\mathsf{Prop})$.\\
+\code{tags} & $\Judgments\to\mathsf{list}(\N)$.\\
+\code{rank} & $\Judgments\to\Worlds\to\N\to\N$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The signature defines \code{Sequent := World -> Prop}. Inside \code{Make T},
+\code{sequent_of} interprets a judgment, \code{holds} applies that interpretation
+to a world, and \code{Valid} universally quantifies the world.
+\sources{\rocq{Framework.v}{THEORY}, \rocq{Framework.v}{Sequent},
+  \rocq{Framework.v}{sequent_of}, \rocq{Framework.v}{holds},
+  \rocq{Framework.v}{Valid}}
+
+The intended \code{judgment_eqb} is exact syntax equality; a theory can use
+\code{backlink_eqb} to ignore trace annotations while retaining logical content.
+However, \code{THEORY} declares no equality-reflection laws for either function.
+It also requires neither unique tags nor semantic properties of \code{rank}.
+A Boolean comparison returning true is not, at this interface alone, a proof
+of judgment equality. An object-logic reflection bridge must establish the
+comparison facts it needs. Generic certificate soundness instead uses the
+semantic evidence stored in the certificate.
+
+\subsection{Trace metadata and its semantic obligation}
+\begin{definition}[Edge information]
+An \code{edge_info} is a pair of finite lists
+$e=(V_e,P_e)$, each containing tag pairs $(a,b)\in\N^2$.
+\code{identity_pairs ts} maps each tag $a$ in $ts$ to $(a,a)$.
+\code{pair_eqb} and \code{pair_mem} implement componentwise equality and
+list membership of pairs.
+\end{definition}
+\sources{\rocq{Framework.v}{tag_pair}, \rocq{Framework.v}{pair_eqb},
+  \rocq{Framework.v}{pair_mem}, \rocq{Framework.v}{edge_info},
+  \rocq{Framework.v}{identity_pairs}}
+
+\begin{definition}[Respecting an edge]\label{def:respects}
+Worlds $w,w'$ respect $e$ between labels $J,J'$ when
+\begin{align*}
+ &(a,b)\in V_e \implies \rankf{J'}{w'}{b}\leq\rankf{J}{w}{a},\\
+ &(a,b)\in P_e \implies \rankf{J'}{w'}{b}<\rankf{J}{w}{a}.
+\end{align*}
+These statements are universally quantified over $a,b$.
+\end{definition}
+\sources{\rocq{Framework.v}{respects_edge}}
+
+This semantic predicate does not itself check tag availability or
+$P_e\subseteq V_e$. Those are executable structural conditions in
+Section~\ref{sec:checking}. The two inequalities describe the countermodel
+worlds selected by a rule; they are not required for all pairs of worlds.
+
+\subsection{Premises, rules, and axioms}
+A \code{premise} stores a judgment and the edge leading to it.
+\code{premises_valid ps} means that the judgment of every member of $ps$ is
+valid. A \code{rule_instance} contains a name, a conclusion $J$, an ordered list
+of premises $ps$, and two proofs:
+\begin{enumerate}
+\item \code{rule_theorem}: validity of all premises implies $\Valid(J)$.
+\item \code{rule_counter_step}: given $w$ with $\neg\holds{w}{J}$, return
+an index $k$, a premise $p$, and a world $w'$ such that
+\[
+ \mathsf{nth\_error}(ps,k)=\Some{p},\qquad
+ \neg\holds{w'}{J_p},\qquad
+ \mathsf{respects\_edge}(J,J_p,w,w',e_p).
+\]
+\end{enumerate}
+The second field is a dependent sum in \code{Type}, not merely an existential
+in \code{Prop}: it packages an actual selection operation together with its
+proofs. The world may change. A rule's ordinary validity theorem alone does
+not supply this rank-aware operation. In particular, a zero-premise rule must
+make the false-conclusion hypothesis impossible.
+\sources{\rocq{Framework.v}{premise}, \rocq{Framework.v}{premises_valid},
+  \rocq{Framework.v}{rule_instance}}
+
+An \code{axiom_instance} contains a name, a conclusion, and a proof of its
+validity. Names are descriptive strings; the checks compare judgments rather
+than names. Rule and axiom proofs are Rocq terms checked when the record is
+constructed, not propositions decided by \code{raw_check}.
+\sources{\rocq{Framework.v}{axiom_instance}}

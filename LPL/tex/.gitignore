@@ -1,8 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
-/build/
+/build/**
+!/build/**/
 /lpl.aux
 /lpl.fdb_latexmk
 /lpl.fls
 /lpl.log
 /lpl.out
 /lpl.toc
+
+!*.pdf

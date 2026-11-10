@@ -1,0 +1,99 @@
+\section{Proof graphs and immutable construction}\label{sec:graphs}
+
+\subsection{Nodes, indexing, and edges}
+\begin{definition}[Graph representation]
+A \code{node} pairs a judgment with one of four payloads:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Payload & Stored data\\
+\midrule
+\code{OpenNode} & An unfinished obligation.\\
+\code{AxiomNode a} & A proof-bearing axiom instance.\\
+\code{RuleNode r targets} & A rule and its ordered target indices.\\
+\code{BacklinkNode r target} & A unary rule and a companion index.\\
+\bottomrule
+\end{tabular}
+\end{center}
+A \code{graph} stores a declared root judgment $J_\ast$ and a finite node
+list. Node zero is the intended root. \code{start_graph J} creates a single
+open node labelled $J$.
+\end{definition}
+\sources{\rocq{Framework.v}{node_kind}, \rocq{Framework.v}{node},
+  \rocq{Framework.v}{graph}, \rocq{Framework.v}{start_graph}}
+
+\code{node_at g i} uses \code{nth_error} and returns \code{None} out of bounds.
+\code{label_at g i} instead returns $J_\ast$ for an absent node. This fallback
+makes the function total; structural checks still require target bounds, so
+it does not license an edge to a missing node.
+\sources{\rocq{Framework.v}{node_at}, \rocq{Framework.v}{label_at}}
+
+For an inference node, \code{node_edges} zips target indices with premise edge
+metadata in order. For a backlink it returns the single target and the unary
+premise's edge; for a malformed non-unary backlink it returns the empty list.
+Open and axiom nodes have no outgoing edges. \code{successors g i} projects
+these target indices, returning $[]$ if $i$ is absent.
+\sources{\rocq{Framework.v}{node_edges}, \rocq{Framework.v}{successors}}
+
+The proposition \code{edge_at g i j e} means that node $i$ exists and $(j,e)$
+occurs in its outgoing edges. By itself it does not imply that $j$ is in bounds.
+Also, list zipping truncates unequal lists; malformed arities must be rejected
+by \code{targets_wfb_from}, not inferred from the zipped edges.
+\sources{\rocq{Framework.v}{edge_at}, \rocq{Framework.v}{targets_wfb_from}}
+
+\subsection{Builder operations}
+Each builder returns \code{option graph}. On success the root and existing
+labels are preserved. No builder performs the complete structural or trace
+check.
+
+\paragraph{Closing an axiom.}
+\code{graph_add_axiom g i a} requires that node $i$ exists, is open, and its
+label passes \code{judgment_eqb} against the axiom conclusion. It replaces only
+that node's payload with \code{AxiomNode a}.
+\sources{\rocq{Framework.v}{graph_add_axiom}, \rocq{Framework.v}{replace_nth}}
+
+\paragraph{Applying a rule.}
+\code{graph_apply_rule g i r} requires an existing open node and a matching
+conclusion. If the old list has length $n$ and $r$ has $m$ premises, it replaces
+the payload at $i$ by \code{RuleNode r [n; ...; n+m-1]} and appends $m$ open
+premise nodes in premise order. The zero-premise case appends nothing.
+\sources{\rocq{Framework.v}{graph_apply_rule}, \rocq{Framework.v}{fresh_ids},
+  \rocq{Framework.v}{open_premise}}
+
+\paragraph{Adding a backlink.}
+\code{graph_add_backlink g i target r} requires all of the following:
+\begin{itemize}
+\item Both indices exist, node $i$ is open, and $i\ne\mathit{target}$.
+\item The rule has exactly one premise $p$.
+\item The source label matches the rule conclusion; the target label matches
+the premise judgment, both using \code{judgment_eqb}.
+\item Source and target pass the separate \code{backlink_eqb} comparison.
+\end{itemize}
+It installs \code{BacklinkNode r target}, with no appended nodes.
+A companion need not have a smaller index or be an ancestor; it must already
+exist, and the checks above must pass. It need not already be closed. A
+backlink obtains its semantic justification and trace metadata from its unary
+rule; merely closing a cycle contributes no progress.
+\sources{\rocq{Framework.v}{graph_add_backlink}}
+
+These builders do not precheck edge tag membership or prove whole-graph
+reachability. Records can also be built directly. Acceptance is defined by
+the independent checks in Section~\ref{sec:checking}.
+
+\subsection{Scripts and failure}
+The commands are \code{CloseWith i a}, \code{ApplyRule i r}, and
+\code{AddBacklink i target r}. A \code{build_state} stores a graph and a Boolean
+\code{build_ok}. \code{begin_build} starts with a singleton open graph and a
+true flag. \code{execute} applies the selected builder; failure retains the
+previous graph and sets the flag to false. Once false, subsequent commands
+leave the entire state unchanged.
+\sources{\rocq{Framework.v}{command}, \rocq{Framework.v}{build_state},
+  \rocq{Framework.v}{begin_build}, \rocq{Framework.v}{execute}}
+
+\code{run_script root script} is a left fold of \code{execute}. A true
+\code{build_ok} means that all requested operations succeeded; open premises
+may remain, and the trace discipline may still fail. Conversely, after a
+failed command, checking only the retained graph loses the script failure
+information. Script clients should inspect both the flag and the final graph
+checks.
+\sources{\rocq{Framework.v}{run_script}}

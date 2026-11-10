@@ -1,0 +1,23 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cyclic}[2026/11/10 Notation for the Cyclic framework reference]
+\RequirePackage{amsmath,amssymb,mathtools}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Worlds}{\mathsf{World}}
+\newcommand{\Judgments}{\mathsf{Judgment}}
+\newcommand{\Valid}{\mathsf{Valid}}
+\newcommand{\Tags}{\mathsf{tags}}
+\newcommand{\Stay}{\mathsf{Stay}}
+\newcommand{\Decrease}{\mathsf{Decrease}}
+\newcommand{\None}{\mathsf{None}}
+\newcommand{\Some}[1]{\mathsf{Some}(#1)}
+\newcommand{\live}{\mathsf{live}}
+\newcommand{\rankf}[3]{\rho_{#1}(#2,#3)}
+\newcommand{\holds}[2]{#1\models #2}
+\newcommand{\cat}{\mathbin{+\!+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+% Paths are relative to Cyclic; keep the final PDF beside this style file.
+\newcommand{\rocq}[2]{\href{run:../#1}{\nolinkurl{#1}:
+  \nolinkurl{#2}}}
+\newcommand{\sources}[1]{\par\smallskip{\footnotesize\raggedright
+  \emph{Rocq:} #1.\par}\smallskip}
+\endinput
