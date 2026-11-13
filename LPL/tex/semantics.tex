@@ -9,7 +9,12 @@ its head or a suffix.
 
 \subsection{Primitive clauses}
 \begin{definition}[Truth on a trace]
-For every formula $A$, $[]\nsat A$. For $\pi=s::\eta$, the primitive clauses are
+For every formula $A$, $[]\nsat A$, where $\nsat$ negates the semantic
+truth relation. For $\pi=s::\eta$, $s$ is the head state and $\eta$ its tail.
+The letters $\theta,\zeta,\xi$ below are traces; $d\in E_M$ is one envelope
+written uniformly to every state by \code{map}. In $\forall x.\,A$ the
+sort annotation is suppressed, since it is already stored in $x$.
+The primitive clauses are
 \begin{align*}
  \pi\sat\top&\Longleftrightarrow\mathsf{True},\\
  \pi\sat p(t_1,\ldots,t_n)
@@ -37,8 +42,7 @@ from the well-formed calculus.
 \sources{\rocq{Semantics.v}{formula_holds},
   \rocq{Semantics.v}{eval_function_no_fallback}}
 
-Negation is classical complement on a nonempty trace. It is not complement
-on the empty trace: both $A$ and $\neg A$ are false there, and even $\top$ is
+Negation is classical complement on a nonempty trace. On the empty trace, both $A$ and $\neg A$ are false there, and even $\top$ is
 false. Consequently the nonemptiness hypotheses in the following laws are
 part of their statements.
 \sources{\rocq{Semantics.v}{empty_trace_false},
@@ -47,7 +51,7 @@ part of their statements.
 \subsection{First-order observations}
 The independent shallow relation $s\sat_{\mathrm{FO}}P$ uses ordinary
 first-order clauses on a state, including envelope quantification at a named
-binder. It gives no first-order meaning to nonpure constructors.
+binder. It interprets precisely the pure first-order fragment.
 \sources{\rocq{Semantics.v}{fol_holds}}
 
 \begin{theorem}[Pure formulas observe the head]\label{thm:pure-head}
@@ -69,8 +73,7 @@ Sorted coincidence then removes the irrelevant components of $d$.
 \end{proof}
 
 This theorem makes term instantiation sound: a replacement term is evaluated
-at the head, and purity ensures that no later-state evaluation of that term
-can change the meaning of the instantiated body.
+at the head, and purity makes the instantiated body depend on that head-state evaluation.
 
 \subsection{Derived connectives and diamonds}
 For $\pi\ne[]$, the abbreviation laws are
@@ -92,7 +95,7 @@ definitions use classical logic.
 \subsection{Suffixes and finite temporal observations}
 The formula $\Suf{A}{B}$ chooses a strictly later nonempty suffix satisfying
 $B$. The condition $A$ is required at each strictly intermediate suffix;
-it is required neither at the original trace nor at the selected suffix.
+its scope is precisely the strictly intermediate suffixes.
 For a nonempty tail $\eta$,
 \begin{align}
  s::\eta\sat\Suf{A}{B}
@@ -132,8 +135,7 @@ Let $\pi=\pi_0\cat[s]$ and $s'=s[x\leftarrow\eval{t}{s}]$. Then
  \pi\sat\langle B?\rangle A&\Longleftrightarrow
    ([s,s]\sat B)\land(\pi\cat[s]\sat A).
 \end{align*}
-The postcondition sees the entire extended trace. An assignment therefore
-does not change an atom's original first-state observation. It changes what
+The postcondition sees the entire extended trace. An assignment preserves an atom's original first-state observation and changes what
 a suitable suffix or next-state formula can observe.
 \sources{\rocq{Semantics.v}{box_assignment},
   \rocq{Semantics.v}{diamond_assignment}, \rocq{Semantics.v}{box_test},
@@ -149,10 +151,13 @@ For every nonempty $\pi$, the following are semantic equivalences at $\pi$:
  \langle\alpha^*\rangle A&\ \equiv\ \langle\top?\rangle A\lor
               \langle\alpha\rangle\langle\alpha^*\rangle A.
 \end{align*}
+Here $\equiv$ abbreviates equality of truth values at every nonempty
+trace, equivalently an iff between the corresponding \code{formula_holds}
+propositions. It is expository notation for semantic equivalence.
 \sources{\rocq{Semantics.v}{box_sequence}, \rocq{Semantics.v}{box_choice},
   \rocq{Semantics.v}{box_star}, \rocq{Semantics.v}{diamond_sequence},
   \rocq{Semantics.v}{diamond_choice}, \rocq{Semantics.v}{diamond_star}}
 
-The star base $[\top?]A$ cannot generally be replaced by $A$. For instance,
+The star base $[\top?]A$ includes a stuttering transition. For instance,
 on a singleton trace $\Next\top$ is false, while $[\top?]\Next\top$ is true
 because the successful test appends another copy of the state.

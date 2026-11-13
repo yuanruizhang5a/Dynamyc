@@ -63,7 +63,7 @@ Generic certificate validity & \rocq{../Cyclic/Framework.v}{certificate_sound}\\
 The main document is \code{lpl.tex}; \code{setup.tex} contains typography and
 theorem environments; \code{lpl.sty} supplies reusable mathematical notation.
 Each substantive section has its own input file. All files needed for the
-manual are in this directory; no Iris files are imported.
+manual are in this directory; the notation package is local.
 
 The local \code{Makefile} runs source-reference checks and builds the PDF.
 The Python checker validates the declarations named by every
@@ -72,10 +72,9 @@ compares the current source hashes with \code{sources.json}.
 \code{DECLARATIONS.md} provides source-line links for all referenced names.
 After a theory change, review affected definitions, side conditions, ordered
 premises, tags, and rank claims before explicitly refreshing the snapshot.
-Hash equality and name existence detect drift; they do not establish the
-mathematical correctness of a paraphrase.
+Hash equality and name existence detect drift; mathematical paraphrases receive manual review.
 
 The documentation checks are independent of compiling the Rocq theory.
 The existing LPL build and validation commands remain documented in the
 parent README. Build artifacts and a compilation log are kept locally;
-the manual provides no file-deleting cleanup target.
+the build preserves existing files.

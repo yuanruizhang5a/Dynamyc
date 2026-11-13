@@ -3,19 +3,36 @@
 \section{Worked examples and semantic boundaries}\label{sec:examples}
 
 \subsection{An assignment changes the next-state observation}
+The scalar and loop examples use \code{Benchmarks/Support.v}.
+Its module \code{ZKernel.Model} supplies \code{interpretation}.
+There $x$ denotes the term \code{x = Var (vname 0)}, and its underlying
+variable is \code{vname 0 = (tt,0)}. The terms $0,1,x+1,x-1$ mean
+\code{zero}, \code{one}, \code{inc x}, and \code{dec x}; these are
+applications of the declared integer function symbols. The formula $x\ge0$ is
+\code{nonnegative}, and $0<x$ is \code{Pred 2 [zero;x]}.
+For an integer-valued state observation, $s(x)$ abbreviates
+\code{read M s (vname 0)} (equivalently \code{s (vname 0) tt}); it selects the integer carrier component.
+\sources{\rocq{Benchmarks/Support.v}{ZKernel},
+  \rocq{Benchmarks/Support.v}{vname}, \rocq{Benchmarks/Support.v}{nonnegative}}
+
 Use the integer model, a variable $x$, and the constant $1$. Let $U$ be any
 rooted state expression, $U'=\upd{x:=1}{U}$, and $P=(x=1)$. The goal is
 \[
  \seq{}{\ann{\epsilon\jlabel U}{[x:=1]\Next P}}.
 \]
-There is no initial assumption on $x$. The six-node acyclic proof proceeds
+For the concrete benchmark, $U=\code{u0 = Base 0}$,
+$U'=\code{AssignmentChange.updated}$, and
+$P=\code{AssignmentChange.postcondition}$; its displayed goal is
+\code{AssignmentChange.root}. The general letter $U$ exposes the same
+calculation for any rooted state expression.
+The initial value of $x$ is arbitrary. The six-node acyclic proof proceeds
 as follows; the tag on the box is suppressed in the display.
 \begin{enumerate}
 \item Assignment-right gives
 $\seq{}{\ann{(\epsilon\jlabel U)\jlabel U'}{\Next P}}$.
 \item An explicit unit conversion presents
 $\seq{}{\ann{U\jlabel U'}{\Suf{\bot}{P}}}$.
-The generator does not silently normalize away the empty prefix.
+This conversion explicitly removes the empty prefix.
 \item Suffix-right produces two premises, in order:
 \[
  \seq{}{\ann{U'}{P},\ann{U'}{\bot}},\qquad
@@ -27,7 +44,7 @@ $\seq{}{\ann{U'}{P}}$, and close that atom/equality leaf with the same
 state-update calculation.
 \end{enumerate}
 The suffix step contributes two nodes, so the graph contains six nodes in
-total. No infinite branch exists, and the empty trace witness suffices. The
+total. The proof is acyclic, and the empty trace witness suffices. The
 exported theorem follows from whole-graph acceptance through
 Theorem~\ref{thm:certificate}.
 \sources{\rocq{Benchmarks/AssignmentChange.v}{assignment_changes_next_value},
@@ -46,8 +63,14 @@ benchmark's root has shape
  \seq{\ann{\ell_0}{P}}
    {\ann{(\ell_0\jlabel k)\jlabel V}{[\alpha^*]\Fst{P}}^{0}}.
 \]
+Here $P$, $\alpha$, $\ell_0$, $k$, and $V$ correspond to
+\code{Support.nonnegative}, \code{Cyclic.action}, \code{Cyclic.l0},
+\code{TraceLabel 0}, and \code{Support.u1}, respectively. Thus $k$ in
+label position includes its \code{TraceLabel} wrapper, and the display
+expands \code{Cyclic.root}. The superscript $0$ is an occurrence tag;
+the numbers on graph arrows below are node indices.
 The initial state expression in $\ell_0$ includes a parallel update to
-another variable. This does not affect the argument: the same initial
+another variable. The argument uses the shared initial label: the same initial
 label is shared by both sides.
 
 Star-right gives a finite base branch and a recurrent branch. On the base
@@ -77,21 +100,23 @@ Potential & 2 & 1 & 6 & 5 & 4 & 3\\
 The assignment edge strictly decreases the semantic rank, allowing the
 potential to reset from $1$ to $6$. Every other cycle edge decreases the
 potential, including the backlink from potential $3$ to $2$. The finite base
-branch needs no followed tag. The graph has eleven nodes. A separate
+branch uses an absent selected tag. The graph has eleven nodes. A separate
 twelve-node benchmark inserts a checked tag-renaming backlink.
 \sources{\rocq{Benchmarks/Cyclic.v}{witness},
   \rocq{Benchmarks/Cyclic.v}{graph_size},
   \rocq{Benchmarks/CyclicTags.v}{explicit_tag_renaming_cycle}}
 
-The cyclic theorem is a property of the \emph{first} observed state. It does
-not claim that the increment program preserves an arbitrary property of
-every visited state; its use of $\Fst{P}$ is essential to the displayed claim.
+The cyclic theorem is a property of the \emph{first} observed state. Its use of $\Fst{P}$ expresses preservation of that first-state observation.
 
 \subsection{A guarded loop is safe at every visited state}
 In the integer model let
 \[
  \alpha=(0<x)?;(x:=x-1),\qquad I(s)\Longleftrightarrow s(x)\ge0.
 \]
+Here $\alpha=\code{CounterLoop.loop_step}$, its guard is
+\code{CounterLoop.positive}, and the semantic state predicate
+$I=\code{CounterLoop.inv}$; $I$ is a metalevel invariant. The displayed sequent below is \code{CounterLoop.root} at
+$U=\code{Support.u0}$. The state $s'$ is the updated state after decrement.
 The guard/test/assignment execution has trace $[s,s,s']$, where
 $s'(x)=s(x)-1$. If $I(s)$ and the test succeeds, then $I$ holds at all three
 states. Induction over arbitrary finite powers lifts this property to every
@@ -101,12 +126,12 @@ gives
  \seq{\ann{U}{x\ge0}}{\ann{U}{[\alpha^*]\Alw{(x\ge0)}}}.
 \]
 This benchmark is a direct semantic invariant proof for all finite iteration
-counts, rather than a cyclic certificate.
+counts.
 \sources{\rocq{Benchmarks/CounterLoop.v}{step_safe},
   \rocq{Benchmarks/CounterLoop.v}{every_finite_stop},
   \rocq{Benchmarks/CounterLoop.v}{guarded_counter_all_visited_nonnegative}}
 
-There is no claim of reaching zero: even from $x=7$, the zero-iteration trace
+From $x=7$, the zero-iteration trace
 $[s,s]$ is a valid star run. Safety at all visited states and termination at
 an exit state are different properties under these finite-star semantics.
 \sources{\rocq{Benchmarks/CounterLoop.v}{may_stop_before_exit}}
@@ -118,17 +143,33 @@ Take the three carriers from Section~\ref{sec:signature}, and define
  \mathsf{store}(h,i,v)(j)&=
    \begin{cases}v,&j=i,\\h(j),&j\ne i.\end{cases}
 \end{align*}
+In these equations $h:\Z\to\Z$ is a semantic heap, $i,j\in\Z$ are
+addresses, and $v\in\Z$ is a stored value.
+The function $\mathsf{read}(h,i)$ is heap application $h(i)$, implemented
+by the \code{Read} case of \code{Kernel.Model.fn} in
+\code{Benchmarks/UserStructures.v}; it differs from the state-observation
+function \code{read} in \code{Semantics.v}. The function $\mathsf{store}$ is that
+benchmark's \code{store}, interpreted by the \code{Store} case of \code{fn}.
+The sort names $\mathsf{int},\mathsf{bool},\mathsf{heap}$ mean
+\code{IntSort}, \code{BoolSort}, and \code{HeapSort}; their carriers are
+\code{Kernel.Model.Carrier}, with inhabitants \code{point}.
 The supplied model proves
 \[
  \mathsf{read}(\mathsf{store}(h,i,v),i)=v,
  \qquad j\ne i\ \Longrightarrow\
  \mathsf{read}(\mathsf{store}(h,i,v),j)=\mathsf{read}(h,j).
 \]
-No equality decision on the heap carrier $\Z\to\Z$ is required.
+Heap equality is interpreted propositionally on the carrier $\Z\to\Z$.
 \sources{\rocq{Benchmarks/UserStructures.v}{read_store_same},
   \rocq{Benchmarks/UserStructures.v}{read_store_other}}
 
-Let $h:\mathsf{heap}$ and $i:\mathsf{int}$ be program variables. The
+In the next formula $h:\mathsf{heap}$ and $i:\mathsf{int}$ instead
+denote program variables \code{heap = (HeapSort,0)} and
+\code{xi = (IntSort,0)}, wrapped in \code{Var} when used as terms.
+The terms $\mathsf{read}(h,i)$ and $\mathsf{store}(h,i,1)$ are now
+\code{read_at} and \code{stored_heap}; $1$ is the term \code{one}.
+The state expression $U$ is \code{Base 0} and the goal is \code{root}
+in \code{Benchmarks/UserStructures.v}. The
 certified assignment example proves
 \[
  \seq{}{\ann{\epsilon\jlabel U}
@@ -136,17 +177,21 @@ certified assignment example proves
 \]
 Its graph has the same assignment/unit/suffix/weakening structure as the
 scalar example. At a pure leaf, the user supplies the proved read-after-store
-law. The declaration of \code{Store} alone would not discharge that leaf.
+law. The supplied read-after-store proof discharges that leaf.
 The same model separately certifies quantifier reflexivity at heap sort.
 \sources{\rocq{Benchmarks/UserStructures.v}{heap_assignment_reads_written_value},
   \rocq{Benchmarks/UserStructures.v}{quantified_heap_reflexivity}}
 
 \subsection{Small calculations that expose the boundaries}
 The following checks are useful when reading or extending the theory.
+In the following scalar calculations, $s_1$ and $s_0$ denote
+\code{constant_state 1} and \code{constant_state 0} from
+\code{Benchmarks/Support.v}, and $P$ denotes \code{iszero}. These local
+$s_1,s_0$ name states by their values.
 \begin{enumerate}
 \item On $[s_1,s_1,s_0]$, if $P$ means $x=0$, $s_1(x)=1$, and $s_0(x)=0$,
-$\Suf{\top}{P}$ holds but $\Next P$ does not. The suffix operator may postpone
-its choice; next cannot.
+$\Suf{\top}{P}$ holds and $\Next P$ is false. The suffix operator may select
+a later suffix; next selects the immediate tail.
 \item $\Fst{\Next\top}$ is false on every nonempty trace, because the first
 operator evaluates its body on a singleton. In particular, it is false on
 $[s,s]$ even though $\Next\top$ is true on that two-state trace.

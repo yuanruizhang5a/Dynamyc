@@ -4,8 +4,10 @@
 
 \subsection{Append, overlapping composition, and proper suffixes}
 Traces are finite lists of states, $\Traces_M=\mathsf{List}(\States_M)$.
-The empty list exists in the representation, although it satisfies no formula
-and is never a program execution.
+Here $\Traces_M$ is \code{trace M}, and $\mathsf{List}$ is \code{list}.
+The letters $\pi,\eta,\theta,\zeta$ denote traces; $s,t,u$ in the overlap
+examples denote states.
+The representation includes the empty list. Formula truth and program execution require nonempty traces.
 
 \begin{definition}[Endpoint overlap]
 The relation $\pi\odot\eta\leadsto\theta$ holds precisely when there exist
@@ -18,14 +20,19 @@ a prefix $\pi_0$, a state $s$, and a tail $\eta_0$ such that
 \end{definition}
 \sources{\rocq{Semantics.v}{overlap_list}, \rocq{Semantics.v}{overlap}}
 
+Precisely, $\pi\odot\eta\leadsto\theta$ abbreviates
+\code{overlap M pi eta theta}; \code{overlap_list} is its generic list
+version. The subscripts in $\pi_0,\eta_0$ name the prefix and tail from the
+definition. In the associativity equation below, $q$ is an intermediate
+trace; in the suffix definition, $q$ is a prefix trace. Neither use denotes
+a reusable update.
 Overlap requires nonempty operands and one equal shared endpoint. It retains
 each transition. For example,
 \[
  [s,t]\odot[t,u]\leadsto[s,t,u],\qquad
  [s,s]\odot[s,t]\leadsto[s,s,t].
 \]
-Ordinary append would give four states in both examples. Overlap is relational
-so no decision procedure for equality of states is needed.
+Ordinary append would give four states in both examples. Overlap expresses shared-endpoint equality propositionally.
 
 \begin{lemma}[Overlap laws]
 If $\pi\odot\eta\leadsto\theta$, all three lists are nonempty,
@@ -44,18 +51,23 @@ Overlapping composition is associative as a relation:
 
 \begin{definition}[Proper nonempty suffix]
 Write $\eta\psuf\pi$ when $\eta\ne[]$ and there exists a nonempty prefix
-$q$ with $\pi=q\cat\eta$. Then $|\eta|<|\pi|$.
+$q$ with $\pi=q\cat\eta$. Then $|\eta|<|\pi|$. This is \code{proper_suffix M eta pi}.
 \end{definition}
 \sources{\rocq{Semantics.v}{proper_suffix}, \rocq{Semantics.v}{proper_suffix_length}}
 
 \subsection{Program denotation}
-A program denotes a predicate $\interp{\alpha}_M$ on traces. Define
+A program denotes the predicate $\interp{\alpha}_M$, namely
+\code{program_holds M alpha}, on traces. Here $R,T$ are arbitrary trace
+predicates (of type \code{trace M -> Prop}).
+The notation $R\circ T$ means \code{compose M R T}; it orders the runs
+as $R$ followed by $T$. Define
 composition of predicates by
 \[
  (R\circ T)(\theta)\quad\Longleftrightarrow\quad
  \exists\pi,\eta.\ R(\pi)\land T(\eta)\land\pi\odot\eta\leadsto\theta.
 \]
-Its finite powers use a stuttering base case:
+Its finite powers $R^n$, for iteration count $n\in\N$, mean
+\code{finite_power M R n}. They use a stuttering base case:
 \begin{align*}
  R^0(\theta)&\Longleftrightarrow\exists s.\ \theta=[s,s],\\
  R^{n+1}(\theta)&\Longleftrightarrow(R\circ R^n)(\theta).
@@ -78,8 +90,7 @@ The formula semantics in the test clause is defined mutually with the program
 semantics in Section~\ref{sec:semantics}.
 \sources{\rocq{Semantics.v}{program_holds}}
 
-The zero iteration is the successful true test $\top?$; it is not a singleton
-identity trace. A positive iteration ends with the final stutter contributed
+The zero iteration is the successful true test $\top?$, represented by a two-state stutter. A positive iteration ends with the final stutter contributed
 by its zero-power tail. For example, if one assignment changes $s$ to $t$,
 one iteration of its star has trace $[s,t,t]$. This matters to temporal
 observations and to the star rules.
@@ -96,5 +107,4 @@ powers satisfy the same bound by induction from $[s,s]$.
 \end{proof}
 
 Every star run is finite and can stop after any finite number of body runs,
-including zero. There is no obligation to continue until a guard becomes
-false, and no infinite-execution interpretation is added implicitly.
+including zero. Each run chooses a finite iteration count independently of the final guard value.

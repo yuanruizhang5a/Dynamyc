@@ -39,6 +39,12 @@ not modified by the build.
 
 ## Source correspondence
 
+Symbols and functions are defined at introduction with their code type,
+constructor, field, or function. Local changes of meaning are explained where
+they occur. The conventions in `overview.tex` cover standard mathematical
+notation; convenience notation without a separate code declaration is marked
+as such. Preserve these correspondences when revising the manual.
+
 Every `\rocq{file}{declaration}` reference is checked against a declaration in
 the local Rocq sources. [DECLARATIONS.md](DECLARATIONS.md) lists those names with
 source-line links. [sources.json](sources.json) records SHA-256 hashes for the

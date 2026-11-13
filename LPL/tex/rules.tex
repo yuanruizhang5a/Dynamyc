@@ -5,15 +5,20 @@
 \subsection{How to read the catalog}
 Every displayed inference goes from the premises above the line to the
 conclusion below it. Every source and premise must be well formed. A display
-with several premises requires all of them; it does not assert that they
-can all be recovered from a valid conclusion. This distinction matters for
+with several premises requires all of them; the displayed direction specifies their validity-preservation guarantee. This distinction matters for
 the implemented left box-choice and left box-star rules.
 
+Here $R$ denotes a right-context function; $L$ is its left-context counterpart.
 To specify ordered context replacement compactly, fix context splits and put
 \begin{align*}
  R(F)&=(\seq{\Gamma}{\Delta_0,F,\Delta_1}),\\
  L(F)&=(\seq{\Gamma_0,F,\Gamma_1}{\Delta}).
 \end{align*}
+The contexts $\Gamma_0,\Gamma_1,\Delta_0,\Delta_1$ are the lists before
+and after the selected occurrence; commas mean ordered list concatenation.
+$L$ and $R$ are expository context functions. Their ordered replacement
+judgments are constructed by \code{left_targets} and \code{right_targets},
+respectively.
 Here $F$ is a labelled occurrence, including a tag when present.
 $R(F_1,\ldots,F_n)$ or $L(F_1,\ldots,F_n)$ replaces the principal by that
 ordered list. $R()$ and $L()$ remove it. In the tables below,
@@ -24,6 +29,15 @@ specified in Section~\ref{sec:progress}.
 \sources{\rocq{Rules.v}{right_targets}, \rocq{Rules.v}{left_targets}}
 
 \subsection{Axioms and manual first-order leaves}
+A rule label such as \textsc{Id} is a display name for the linked
+\code{Rules.v} instance. In \textsc{B.Assign.R}, \textsc{D.Test.L}, and
+similar names, B/D mean box/diamond and L/R mean antecedent/succedent.
+\textsc{True.R}, \textsc{False.L}, \textsc{Not}, \textsc{Impl},
+\textsc{All}, \textsc{Ex}, and \textsc{Wk} correspond respectively to the
+\code{truth_right_axiom}, \code{falsity_left_axiom}, \code{negation_*},
+\code{implication_*}, \code{universal_*}, \code{existential_*}, and
+\code{weakening_*} declarations linked below; the suffix specifies the side.
+The other display names are matched to their source instances locally.
 The structural axiom shapes are
 \[
  \Rule{Id}{}{\seq{\Gamma,\ann{\ell}{A}}{\ann{\ell}{A},\Delta}}
@@ -35,8 +49,7 @@ The structural axiom shapes are
 Identity requires equal labels and formulas; it ignores differences in the
 tags of the matched occurrences. The matches can occur anywhere in the
 ordered contexts. In addition, a singleton-state antecedent
-$\ann{U}{\Suf{A}{B}}$ closes a judgment because a singleton has no proper
-nonempty suffix. All these axioms still require $\WF(J)$.
+$\ann{U}{\Suf{A}{B}}$ closes a judgment because the suffix formula is false on a singleton. All these axioms still require $\WF(J)$.
 \sources{\rocq{Rules.v}{identity_axiom}, \rocq{Rules.v}{truth_right_axiom},
   \rocq{Rules.v}{falsity_left_axiom}, \rocq{Rules.v}{suffix_singleton_axiom}}
 
@@ -48,9 +61,7 @@ caller-supplied Rocq proof of
  \forall w.\ (\forall o\in\Gamma.\ w\sat o)
                  \to(\exists o\in\Delta.\ w\sat o).
 \]
-The shape check is not a decision procedure for the displayed proposition.
-An empty terminal shape, for instance, cannot close the false empty sequent
-without an impossible proof.
+The caller supplies the proof of the displayed proposition in addition to the shape check.
 \sources{\rocq{Rules.v}{atom_terminalb}, \rocq{Rules.v}{pure_terminalb},
   \rocq{Rules.v}{close_atoms}, \rocq{Rules.v}{close_pure}}
 
@@ -110,7 +121,7 @@ collection in Section~\ref{sec:sequents}.
 \sources{\rocq{Rules.v}{universal_left}, \rocq{Rules.v}{existential_right},
   \rocq{Rules.v}{universal_right}, \rocq{Rules.v}{existential_left}}
 
-Freshness must preserve not only context truth but its semantic ranks.
+Freshness must preserve context truth and its semantic ranks.
 The eigenvariable counterstep uses an involution exchanging two envelope
 values at $y$ in every state. This reversible transformation transports
 counterexamples without changing their component lengths.
@@ -127,11 +138,14 @@ $U'=\upd{x:=t}{U}$ and $\ell=\sigma\jlabel U$. Then
    {L(\ann{\sigma\jlabel U}{[x:=t]A})}.
 \end{gather*}
 The diamond pair has the same premises, replacing the conclusion's box by
-$\langle x:=t\rangle$. The body is not syntactically substituted.
+$\langle x:=t\rangle$. The body retains its syntax.
 The label retains both the old state and the new state.
 \sources{\rocq{Rules.v}{box_assignment_right}, \rocq{Rules.v}{box_assignment_left},
   \rocq{Rules.v}{diamond_assignment_right}, \rocq{Rules.v}{diamond_assignment_left}}
 
+In the following test displays, $F,G,H,D$ are local names for whole
+occurrences (code type \code{occurrence}); $G$ and $H$ denote the guard and postcondition occurrences defined below.
+They are expository abbreviations expanded when constructing the premises.
 For tests, abbreviate $G=\ann{U\jlabel U}{B}$,
 $H=\ann{(\sigma\jlabel U)\jlabel U}{A}$, and
 $F=\ann{\sigma\jlabel U}{[B?]A}$. The exact test schemes are
@@ -141,8 +155,7 @@ $F=\ann{\sigma\jlabel U}{[B?]A}$. The exact test schemes are
  \Rule{B.Test.L}{\seq{\Gamma_0,H,\Gamma_1}{\Delta}}
    {\seq{\Gamma_0,F,G,\Gamma_1}{\Delta}}.
 \end{gather*}
-Box-test-left consumes a following guard occurrence in the antecedent; it
-is not a general unary replacement of $F$ alone. For
+Box-test-left consumes a following guard occurrence in the antecedent; its conclusion includes both $F$ and the guard occurrence. For
 $D=\ann{\sigma\jlabel U}{\langle B?\rangle A}$, the diamond schemes are
 \begin{gather*}
  \Rule{D.Test.R}{\seq{\Gamma}{\Delta_0,H,\Delta_1}}
@@ -186,13 +199,12 @@ $\langle\alpha^*\rangle A$ & $[\langle\top?\rangle A,\langle\alpha\rangle\langle
 
 Both left box-choice and left box-star have two premises. They are sound
 inferences in the displayed direction, without being the usual invertible
-one-premise antecedent expansion of a conjunction. Star unfolding by itself
-advertises no strict progress. Its base branch contains the true test and
+one-premise antecedent expansion of a conjunction. Star unfolding by itself advertises nonincrease of rank. Its base branch contains the true test and
 therefore a genuine stuttering transition when that test is subsequently
 expanded.
 
 \subsection{First-state and suffix rules}
-For either side $C\in\{L,R\}$,
+Here $C\in\{L,R\}$ selects one of the context functions above. For either side,
 \[
  \Rule{First}{C(\ann{U}{A})}{C(\ann{U\jlabel\sigma}{\Fst{A}})}
  \qquad
@@ -229,13 +241,16 @@ Weakening has one context-only premise:
 \[
  \Rule{Wk.R}{R()}{R(F)}\qquad\Rule{Wk.L}{L()}{L(F)}.
 \]
-It is not a zero-premise axiom. Exchange permits explicit permutations;
+Exchange permits explicit permutations;
 the positional request API exposes adjacent exchanges. Cut has the exact
 context partitions
 \[
  \Rule{Cut}{\seq{\Gamma}{F,\Delta}\qquad\seq{\Sigma,F}{\Lambda}}
    {\seq{\Gamma,\Sigma}{\Delta,\Lambda}}.
 \]
+In this display $\Sigma,\Lambda$ are additional ordered contexts;
+The occurrence $F$ is the cut
+formula with its label; \textsc{Cut} denotes \code{cut_rule}.
 The displayed cut placement is part of its ordered premise list. Any tag
 on $F$ must be legal in both premises; the antecedent requirement therefore
 excludes a tagged cut occurrence.
@@ -249,10 +264,12 @@ label-substituted conclusion:
  \qquad
  \Rule{Sub.Trace}{J}{J[\sigma/k]}.
 \]
+Here $J[U/i]$ and $J[\sigma/k]$ are world-name and trace-name
+substitutions in labels throughout $J$. In code they are \code{map_labels (subst_world_label i U) J} and
+\code{map_labels (subst_trace_label k sigma) J}; $i$ and $k$ retain their
+world-name and trace-name roles.
 The replacements must have valid syntax, and $\sigma$ must be nonempty.
-Rank transport uses the corresponding changed semantic world; it is not an
-assumption that the original and substituted labels denote the same trace
-in one fixed world.
+Rank transport compares the substituted label in the original world with the original label in the corresponding changed world.
 \sources{\rocq{Rules.v}{world_substitution_rule},
   \rocq{Rules.v}{trace_substitution_rule}, \rocq{Progress.v}{rank_label_mapping}}
 
@@ -261,13 +278,14 @@ applying their chosen path operation to every label in $J$. Update rewriting
 instead changes exactly one occurrence on one side, with the same formula
 and tag, from $\ann{\ell}{A}$ in the conclusion to $\ann{\ell'}{A}$ in the
 premise, where the selected update rewrite returns $\ell'$. These conversions
-preserve the relevant ranks and advertise no progress.
+preserve the relevant ranks.
 \sources{\rocq{Rules.v}{label_rotation_rule}, \rocq{Rules.v}{label_unit_rule},
   \rocq{Rules.v}{rewrite_update_right}, \rocq{Rules.v}{rewrite_update_left}}
 
 An exact backlink instance has premise and conclusion $J$. A tag-renaming
 backlink has conclusion $J$ and premise $\mathsf{renameTags}(f,J)$, requiring
-well-formedness on both sides and hence excluding tag collisions. Both have
+well-formedness on both sides and hence excluding tag collisions.
+Here $f:\N\to\N$ is a tag-renaming function; $\mathsf{renameTags}(f,J)$ means \code{rename_tags f J}. Both have
 empty progress sets. Their use as graph backlinks additionally requires
 the graph checks in Section~\ref{sec:certification}.
 \sources{\rocq{Rules.v}{exact_backlink}, \rocq{Rules.v}{tag_renaming_backlink}}

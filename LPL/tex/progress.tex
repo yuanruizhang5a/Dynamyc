@@ -8,7 +8,10 @@ which all advertised trace inequalities on that selected edge hold together.
 This section defines the rank used for those inequalities.
 
 \subsection{Execution histories}
-A history is a finite list of traces. For $\pi$ and a list of additional
+A history $h$ has type \code{list (trace M)}. The function $H(\pi,\eta)$
+is \code{execution_history pi eta}; it records accumulated prefixes and
+records the successive accumulated traces.
+For a trace $\pi$ and a list $\eta$ of additional
 states, define
 \begin{align*}
  H(\pi,[])&=[\pi],\\
@@ -18,7 +21,8 @@ Thus
 \[
  H(\pi,[s_1,s_2])=[\pi,\pi\cat[s_1],\pi\cat[s_1,s_2]].
 \]
-An execution sequence $\execseq{\pi}{\alpha}{h}$ holds when there exist
+The relation $\execseq{\pi}{\alpha}{h}$ means
+\code{execution_sequence pi alpha h}. It holds when there exist
 $s$, a nonempty $\eta$, and $\zeta$ such that
 \[
  s::\eta\in\interp{\alpha}_M,\qquad
@@ -42,15 +46,19 @@ constructor. For a primitive box,
    \land\mathsf{last}(h_0)=\zeta\\
    &{}\land\ce{A}{\zeta}{h_1}\land h_0\odot h_1\leadsto h.
 \end{align*}
-For every formula whose primitive root is not a box,
+Here $\ce{A}{\pi}{h}$ means \code{counterexample A pi h};
+$h_0,h_1$ are the run and body histories, and $\zeta$ is their shared
+endpoint trace. The notation $\mathsf{last}(h_0)$ means
+\code{last h0 []}; the default empty trace is irrelevant for this nonempty
+execution history.
+For every formula with a non-box primitive root,
 \[
  \ce{A}{\pi}{h}\quad\Longleftrightarrow\quad\pi\nsat A\land h=[\pi].
 \]
 \end{definition}
 \sources{\rocq{Progress.v}{counterexample}}
 
-This definition follows nested outer boxes. It does not recursively inspect
-Boolean or suffix structure when collecting a history. Diamonds and dual
+This definition follows nested outer boxes. Boolean and suffix roots use the singleton-history clause. Diamonds and dual
 suffixes have primitive negation roots and therefore use the singleton-history
 case. The choice of primitive representation consequently matters to the
 rank definition even though the derived semantic laws remain available.
@@ -70,7 +78,11 @@ The history measure is the sum of its component lengths,
 \[
  \measure{[\pi_0,\ldots,\pi_n]}=\sum_{j=0}^{n}|\pi_j|.
 \]
-Let $C(A,\pi)=\{\measure{h}\mid\ce{A}{\pi}{h}\}$. Define
+Here $\mu(h)$ is \code{sequence_measure h}; the sum index $j$ ranges
+over component traces $\pi_0,\ldots,\pi_n$ .
+Let $C(A,\pi)=\{\measure{h}\mid\ce{A}{\pi}{h}\}$: this is the predicate
+\code{measure_possible A pi} on natural numbers.
+Define the rank $\rho(A,\pi)=\code{minimum_counterexample A pi}$ by
 \[
  \rankf{A}{\pi}=\begin{cases}
  \min C(A,\pi),&C(A,\pi)\ne\varnothing,\\
@@ -79,15 +91,15 @@ Let $C(A,\pi)=\{\measure{h}\mid\ce{A}{\pi}{h}\}$. Define
 \]
 \end{definition}
 \sources{\rocq{Progress.v}{sequence_measure},
+  \rocq{Progress.v}{measure_possible},
   \rocq{Progress.v}{minimum_counterexample}, \rocq{Progress.v}{minimum_spec}}
 
-This is a classical mathematical minimum in $\N$, not an executable search
-through program runs. Failure on a nonempty trace gives an attained minimum
+This is a classical mathematical minimum in $\N$. Failure on a nonempty trace gives an attained minimum
 and its leastness property. The fallback zero handles an empty counterexample
-set and does not replace this existence proof.
+set and is justified separately from the existence proof.
 
 \begin{lemma}[Non-box and atomic-box ranks]
-If $A$ has no primitive box root, $\pi\ne[]$, and $\pi\nsat A$, then
+If $A$ has a non-box primitive root, $\pi\ne[]$, and $\pi\nsat A$, then
 $\rankf{A}{\pi}=|\pi|$.
 If a false atomic box has its uniquely determined extension $\pi'$---an
 assignment, or a successful test---then
@@ -106,6 +118,10 @@ in both directions to obtain equality.
 \end{proof}
 
 \subsection{Decrease and transport}
+In the table below, $<$ or $\le$ compares the selected continuation's
+rank to the source rank, in that order. The state $s'$ is the assignment
+result $s[x\leftarrow\eval{t}{s}]$, and $s$ is the final state of the
+source trace for assignment/test.
 On false admissible principals the supported inequalities are:
 \begin{center}
 \begin{tabular}{@{}lll@{}}
@@ -130,27 +146,38 @@ For assignment/test, the accumulated trace grows, while removing the outer
 box removes the positive $|\pi|$ contribution from its minimum history.
 For suffixes, both ranks are lengths and removing the head shortens the trace.
 For choice and star, the false branch is selected from a \emph{minimum}
-source counterexample. Selecting an arbitrary false branch would not justify
-the required upper bound.
+source counterexample. The minimum witness supplies the required upper bound.
 
-An occurrence rank is
+For an occurrence $o=(\ell,A,\tau)$, the notation $\rho_w(o)$ means
+\code{occurrence_rank o w}. Its definition is
 \[
  \rho_w(\ell,A,\tau)=\rankf{A}{\eval{\ell}{w}}.
 \]
 The judgment rank $\rho_{J,w}(t)$ looks up the succedent occurrence tagged
-$t$ and uses its occurrence rank; absent tags receive zero. Well-formedness
+$t$ and uses its occurrence rank. Here $t\in\N$ is a tag identifier,
+and $\rho_{J,w}(t)$ is
+\code{rank_in_context (succedent J) w t}, the \code{rank} field of
+\code{LPLTheory}. Absent tags receive zero. Well-formedness
 ensures uniqueness of the lookup.
 \sources{\rocq{Progress.v}{occurrence_rank}, \rocq{Progress.v}{rank_in_context},
+  \rocq{Progress.v}{LPLTheory},
   \rocq{Rules.v}{rank_context_occ}}
 
 \subsection{What a local rule instance proves}
+For edge metadata $e$ of type \code{edge_info}, let
+$V_e=\code{edge_valid e}$ and $P_e=\code{edge_progress e}$.
+These are finite lists used as sets via membership; $V_e$ is unrelated to
+a state expression $V$, and $P_e$ is unrelated to a pure formula $P$.
 An edge has a finite set $V_e$ of valid tag pairs and a subset $P_e$ of
-progressing pairs. A pair $(a,b)$ connects source tag $a$ to premise tag $b$.
+progressing pairs. A pair $(a,b)$ has type \code{tag_pair} and connects natural-number
+source tag $a$ to premise tag $b$.
 Respect for an edge from $J,w$ to $J',w'$ means
 \begin{align*}
  &(a,b)\in V_e\ \Longrightarrow\ \rho_{J',w'}(b)\le\rho_{J,w}(a),\\
  &(a,b)\in P_e\ \Longrightarrow\ \rho_{J',w'}(b)<\rho_{J,w}(a).
 \end{align*}
+This conjunction is \code{respects_edge J J' w w' e}; $J',w'$ are the
+selected premise judgment and its countermodel world.
 The source and target tags must exist at their endpoints, and $P_e\subseteq V_e$.
 \sources{\rocq{../Cyclic/Framework.v}{edge_info},
   \rocq{../Cyclic/Framework.v}{respects_edge},
@@ -163,18 +190,22 @@ countermodel operation:
  \exists k,J_k,w'.\ J_k\text{ is premise }k\ \land\
  w'\nsat J_k\ \land\ e_k\text{ is respected from }(J,w)\text{ to }(J_k,w').
 \]
+Here $k$ is a zero-based premise index;
+$J_k$ and $e_k$ are the fields \code{premise_judgment} and
+\code{premise_edge} of entry $k$ in \code{rule_premises}.
+The displayed operation is \code{rule_counter_step}; ordinary validity
+preservation is \code{rule_theorem}, both fields of \code{rule_instance}.
 All pairs on the selected edge must be respected by the \emph{same} $w'$.
-Rules cannot justify each pair using a different countermodel.
+The countermodel operation supplies this single shared countermodel.
 \sources{\rocq{../Cyclic/Framework.v}{rule_instance},
   \rocq{Rules.v}{local_rule}, \rocq{Rules.v}{counter_rule}}
 
 Unchanged succedent occurrences contribute identity pairs with equal rank.
 The enhanced right box rules add their proved principal pairs when both
 principal and continuation are tagged. Assignment/test mark those pairs
-progressing; sequence, choice, and star do not. The continuing second
+progressing; sequence, choice, and star advertise nonincrease. The continuing second
 suffix/dual-suffix right edge can mark a strict principal pair. The first
-suffix-right edge cannot. Atoms, diamonds, and untagged principals do not
-gain a trace merely because a decomposition is semantically valid.
+suffix-right edge carries only retained-context pairs. Trace routing follows the supported tagged continuations.
 \sources{\rocq{Rules.v}{retained_pairs}, \rocq{Rules.v}{continuation_pairs},
   \rocq{Rules.v}{enhance_right}, \rocq{Rules.v}{suffix_right},
   \rocq{Rules.v}{dual_suffix_right}}
