@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
-# Licensed under GNU GPL version 3; see LICENSE.
+# SPDX-License-Identifier: LGPL-2.1-only
+# Licensed under GNU LGPL version 2.1 only; see LICENSE.
 """Preview redundant artifacts; --apply moves them to ~/Garbage without deletion."""
 import argparse
 from pathlib import Path

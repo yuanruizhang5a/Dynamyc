@@ -1,5 +1,5 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only
-Licensed under GNU GPL version 3; https://www.gnu.org/licenses/gpl-3.0.html . See LICENSE at repository root. -->
+<!-- SPDX-License-Identifier: LGPL-2.1-only
+Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. -->
 Revise the current code in Rocq-copy/LPL. 
 
 Current ``formula`` contains also non-primitive operators such as `Falsity`, `Disj`, `Impl`, `Ex`, `DualSuffix`, and `Diamond`. Redefine ``formula``, let it only contain primitive operators, and define other non-primitive ones according to primitive ones. 

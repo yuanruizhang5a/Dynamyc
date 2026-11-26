@@ -1,5 +1,5 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only
-Licensed under GNU GPL version 3; https://www.gnu.org/licenses/gpl-3.0.html . See LICENSE at repository root. -->
+<!-- SPDX-License-Identifier: CC-BY-4.0
+Licensed under Creative Commons Attribution 4.0 International; https://creativecommons.org/licenses/by/4.0/ . See LICENSE-CC-BY-4.0 at repository root. -->
 # The LPL mathematical reference
 
 Read [lpl.pdf](lpl.pdf) or start from [lpl.tex](lpl.tex). This manual follows the
@@ -87,3 +87,9 @@ make
 The manual uses local source references rather than a research bibliography.
 It makes no completeness or automatic proof-search claim, and does not import
 unimplemented rules from the older manuscript.
+
+## License
+
+This manual is licensed under [CC BY 4.0](../../LICENSE-CC-BY-4.0).
+Rocq examples, Python checkers and Makefiles use LGPL-2.1-only.
+See [LICENSE](LICENSE) for the scope and attribution information.

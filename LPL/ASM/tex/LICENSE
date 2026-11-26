@@ -1,0 +1,18 @@
+Documentation in this directory is licensed under Creative Commons Attribution
+4.0 International (SPDX: CC-BY-4.0).
+
+Copyright (c) Dynamyc-draft contributors. Each contributor retains copyright in
+their respective contributions.
+
+This covers the manual text, LaTeX sources and styles, documentation Markdown,
+generated declaration indexes and source maps, and rendered manuals such as PDFs.
+Credit the Dynamyc-draft contributors, retain supplied attribution notices,
+link to the license and indicate changes when sharing or adapting the material.
+
+Full license: ../../../LICENSE-CC-BY-4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Rocq examples (*.v), Python checkers and Makefiles are licensed under GNU LGPL
+version 2.1 only (SPDX: LGPL-2.1-only). Code excerpts retain their source-code
+license. See ../../../LICENSE and ../../../LICENSE-GPL-2.0.
+Third-party material retains its own license and attribution notices.

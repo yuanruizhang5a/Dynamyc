@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- SPDX-License-Identifier: LGPL-2.1-only -->
 # Dynamyc-draft
 
 A Rocq formalization of first-order labelled process logic (LPL), a generic
@@ -115,19 +115,31 @@ recorded `Print Assumptions` output for each theorem's assumptions.
 Copyright (c) Dynamyc-draft contributors.
 Each contributor retains copyright in their respective contributions.
 
-All human-maintained repository source files—including Rocq, Python, LaTeX,
-styles, build configuration, cleanup scripts and written documentation—are
-licensed under the **GNU General Public License, version 3 only**
-(`GPL-3.0-only`). See [LICENSE](LICENSE) for the complete license text.
+The repository's original material is licensed under the **GNU Lesser General
+Public License, version 2.1 only** (`LGPL-2.1-only`), matching
+[Rocq's core package](https://github.com/rocq-prover/rocq/blob/master/rocq-core.opam),
+except for the documentation described below. This includes all Rocq and Python
+source code, executable examples, build configuration, cleanup scripts, and
+Markdown specifications, prompts, requirements, plans and implementation guides
+used to build the source code through AI. See [LICENSE](LICENSE) for the complete
+LGPL text and [LICENSE-GPL-2.0](LICENSE-GPL-2.0) for the accompanying GPL text
+referenced by the LGPL.
 
-You may use, modify and redistribute the covered material, including for
-commercial purposes, subject to GPLv3. When conveying modified versions,
-preserve required notices, identify changes, and license the covered work
-under GPLv3. When conveying compiled forms, provide the corresponding source
-as required by the license. Private modifications need not be published.
-The material is provided without warranty; see LICENSE for details.
+Documentation in `Cyclic/tex/`, `LPL/tex/` and `LPL/ASM/tex/` is licensed under
+**Creative Commons Attribution 4.0 International** (`CC-BY-4.0`). This covers the
+manual text, LaTeX sources and styles, documentation Markdown, generated
+declaration indexes and source maps, and rendered manuals such as PDFs. See
+[LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0) for the complete license text. When sharing
+or adapting these documents, credit the Dynamyc-draft contributors, retain
+supplied attribution notices, link to the license and indicate changes.
+Rocq examples (`*.v`), Python checkers and Makefiles in these directories remain
+under `LGPL-2.1-only`; code excerpts retain their source-code license.
 
-Generated compilation products, PDFs, logs, benchmark reports and source
-snapshot/index files do not receive added license headers. Their applicable
-licensing depends on their content and any covered source material they
-incorporate; generation does not remove GPL obligations.
+The historical manuscript `LPL/Theory/20260926-Types-by-AI.tex` is outside these
+`tex` directories and remains covered by `LGPL-2.1-only`.
+
+Third-party reference repositories under `Refs/` retain their own licenses and
+copyright notices. The licenses above do not relicense third-party material.
+Generated compilation products, logs and benchmark reports follow the licenses
+of the material they incorporate; generation does not remove license obligations.
+The material is provided without warranty, as detailed in the applicable licenses.

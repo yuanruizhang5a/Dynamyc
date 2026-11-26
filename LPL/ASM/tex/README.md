@@ -1,5 +1,5 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only
-Licensed under GNU GPL version 3; https://www.gnu.org/licenses/gpl-3.0.html . See LICENSE at repository root. -->
+<!-- SPDX-License-Identifier: CC-BY-4.0
+Licensed under Creative Commons Attribution 4.0 International; https://creativecommons.org/licenses/by/4.0/ . See LICENSE-CC-BY-4.0 at repository root. -->
 # The ASM code reference
 
 This reference documents [revise-2.md](../revise-2.md): proposition-only
@@ -86,3 +86,9 @@ To rerun the existing proofs independently, use the commands in
 | `usage.tex`, `quickstart.v` | Interface guide and compilable example |
 | `source-map.tex` | Module responsibilities, theorem lookup and maintenance |
 | `check_manual.py` | Source references, snapshot and LaTeX structure checks |
+
+## License
+
+This manual is licensed under [CC BY 4.0](../../../LICENSE-CC-BY-4.0).
+Rocq examples, Python checkers and Makefiles use LGPL-2.1-only.
+See [LICENSE](LICENSE) for the scope and attribution information.

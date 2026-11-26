@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0
+Licensed under Creative Commons Attribution 4.0 International; https://creativecommons.org/licenses/by/4.0/ . See LICENSE-CC-BY-4.0 at repository root. -->
 # The Cyclic framework reference
 
 Read [cyclic.pdf](cyclic.pdf) or start from [cyclic.tex](cyclic.tex). This manual
@@ -94,3 +96,9 @@ make
 | `source-map.tex` | Source responsibilities, entry points, maintenance |
 
 The existing Rocq modules and their explanation notes are left in place.
+
+## License
+
+This manual is licensed under [CC BY 4.0](../../LICENSE-CC-BY-4.0).
+Rocq examples, Python checkers and Makefiles use LGPL-2.1-only.
+See [LICENSE](LICENSE) for the scope and attribution information.

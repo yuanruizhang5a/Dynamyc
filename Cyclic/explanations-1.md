@@ -1,5 +1,5 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only
-Licensed under GNU GPL version 3; https://www.gnu.org/licenses/gpl-3.0.html . See LICENSE at repository root. -->
+<!-- SPDX-License-Identifier: LGPL-2.1-only
+Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. -->
 I assume you mean certificate_sound in Rocq-copy/Cyclic/Framework.v:718.
 The central mathematical idea is:
 If a judgment were false, the certificate would let us move to another false judgment with a strictly smaller well-founded measure. Such descent cannot continue forever, so no judgment—and in particular the root—can be false.

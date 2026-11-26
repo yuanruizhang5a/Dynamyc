@@ -1,5 +1,5 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only
-Licensed under GNU GPL version 3; https://www.gnu.org/licenses/gpl-3.0.html . See LICENSE at repository root. -->
+<!-- SPDX-License-Identifier: LGPL-2.1-only
+Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. -->
 1. Do not assume special FO domain. ()
 2. Have to consider logic connectives: and, or, implication, and negation just as in the manuscript. 
 3. For sequent that contains only pure FOL formulas, firstly try to prove using the default tactics in Rocq; If not, try to convert to formulas that can be solved by SMTCoq, and call SMTCoq; If still not work, stall the proof process and leave it to the reader. 

@@ -1,5 +1,5 @@
-(* SPDX-License-Identifier: GPL-3.0-only
-   Licensed under GNU GPL version 3; https://www.gnu.org/licenses/gpl-3.0.html . See LICENSE at repository root. *)
+(* SPDX-License-Identifier: LGPL-2.1-only
+   Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. *)
 (** * Meaning of first-order labelled process logic
 
     Suggested reading order: the generic overlap relation; models, states and
