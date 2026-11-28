@@ -2,7 +2,7 @@
 Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. -->
 # Explicit sequent expansions of the double-line rules
 
-This catalog fulfills D3 of [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md):
+This catalog fulfills D3 of [IMPLEMENTATION_PLAN.md](../Scripts/LPL_scripts/IMPLEMENTATION_PLAN.md):
 expand every active double-line display before implementing rule constructors
 or rule generation. It specifies inference shapes, not completed Rocq proofs.
 D1 interprets label mappings by direct juxtaposition, retaining all states

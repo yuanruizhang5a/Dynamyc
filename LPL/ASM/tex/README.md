@@ -2,7 +2,7 @@
 Licensed under Creative Commons Attribution 4.0 International; https://creativecommons.org/licenses/by/4.0/ . See LICENSE-CC-BY-4.0 at repository root. -->
 # The ASM code reference
 
-This reference documents [revise-2.md](../revise-2.md): proposition-only
+This reference documents [revise-2.md](../../../Scripts/LPL_scripts/ASM/revise-2.md): proposition-only
 state descriptions, one-step `unfold_at`, local semantic properties and
 checked cyclic continuation proofs. Five benchmark units use declarations
 in `Cases/` and shared helpers in `Support.v`.

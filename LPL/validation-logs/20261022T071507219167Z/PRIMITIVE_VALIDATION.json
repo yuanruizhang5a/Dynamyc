@@ -1,9 +1,9 @@
 {
   "revision": "2026-10-22-2",
   "status": "verified",
-  "plan": "revise-261022-2-plan.md",
-  "implementation": "revise-261022-2-implementation.md",
-  "theory_note": "Theory/revise-261022-2-primitives.md",
+  "plan": "../Scripts/LPL_scripts/revise-261022-2-plan.md",
+  "implementation": "../Scripts/LPL_scripts/revise-261022-2-implementation.md",
+  "theory_note": "../Scripts/LPL_scripts/Theory/revise-261022-2-primitives.md",
   "baseline": "revise-261022-2-baseline.json",
   "benchmark_report": "validation-logs/20261022T071507219167Z/BENCHMARK_RESULTS.json",
   "benchmark_run_utc": "20261022T071431090786Z",

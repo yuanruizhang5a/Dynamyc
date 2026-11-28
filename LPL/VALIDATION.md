@@ -4,7 +4,7 @@ Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licen
 
 ## Current revision: primitive formulas with direct rule recognition (2026-10-22)
 
-The [requested revision](revise-261022-2-plan.md) and the user's direct-dispatch
+The [requested revision](../Scripts/LPL_scripts/revise-261022-2-plan.md) and the user's direct-dispatch
 correction are implemented. The [verification record](PRIMITIVE_VALIDATION.json)
 links the source baseline, fresh timed build, independent kernel check and audits.
 
@@ -39,7 +39,7 @@ The formula type still has exactly nine primitive constructors, and all six
 requested derived operators are definitions. Typed structures, substitution,
 updates, manual proofs, ranks and real cyclic certificates remain checked.
 Every formula remains false on an empty trace; derived semantic equivalences
-retain their nonempty-trace premises. The [theory note](Theory/revise-261022-2-primitives.md)
+retain their nonempty-trace premises. The [theory note](../Scripts/LPL_scripts/Theory/revise-261022-2-primitives.md)
 explains direct recognition and the reading order.
 
 `Print Assumptions` output remains in the benchmark logs. The revision uses
@@ -62,7 +62,7 @@ timeout --signal=KILL 600s rocq check -silent -Q . CyclistRocq CyclistRocq.LPL.S
 
 ## Historical validation: typed structures and label updates (2026-10-22)
 
-The [saved revision plan](revise-261022-plan.md) is implemented. The saved
+The [saved revision plan](../Scripts/LPL_scripts/revise-261022-plan.md) is implemented. The saved
 [verification record](REVISION_VALIDATION.json) links the exact commands, logs,
 source hashes, kernel check and regressions. Earlier results below are historical.
 
@@ -101,7 +101,7 @@ The implementation uses an internal product-of-carriers value envelope to
 reuse total substitution and reversible countermodel transport in one kernel.
 The public model meanings are typed, equality observes its declared carrier,
 and the carrier/coincidence theorems establish the pure-FOL correspondence.
-The [extension note](Theory/revise-261022-extension.md) explains this refinement
+The [extension note](../Scripts/LPL_scripts/Theory/revise-261022-extension.md) explains this refinement
 and maps it to the supplied KeY source. No second legacy kernel is maintained.
 
 `Print Assumptions` output is preserved in the benchmark logs. The concrete
@@ -120,7 +120,7 @@ timeout --signal=KILL 600s rocq check -silent -Q . CyclistRocq CyclistRocq.LPL.S
 ## Historical validation: original single-sort implementation (2026-10-16)
 
 The implementation follows D1–D4 and all eight implementation stages in
-[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). The final syntax audit adds
+[IMPLEMENTATION_PLAN.md](../Scripts/LPL_scripts/IMPLEMENTATION_PLAN.md). The final syntax audit adds
 explicit reflection for the FOL grammar and well-formedness predicates, plus
 proofs that capture-avoiding and sorted label substitutions preserve their
 syntax invariants. The API and semantic conventions are in [README.md](README.md).

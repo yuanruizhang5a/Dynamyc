@@ -2,7 +2,7 @@
 Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. -->
 # Abstract state machines in LPL
 
-This development implements [revise-2.md](revise-2.md). An ASM is a finite
+This development implements [revise-2.md](../../Scripts/LPL_scripts/ASM/revise-2.md). An ASM is a finite
 control graph with proposition-only state descriptions, LPL transition
 instructions and an initial control state. Deductions open one state at a
 time with `unfold_at` and use checked continuation backlinks for cycles.

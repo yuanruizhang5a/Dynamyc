@@ -2,7 +2,7 @@
 Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. -->
 # Proofs by local unfolding and backlinks
 
-This is the ASM benchmark suite for [revise-2.md](../revise-2.md).
+This is the ASM benchmark suite for [revise-2.md](../../../Scripts/LPL_scripts/ASM/revise-2.md).
 Machine declarations in `Cases/` contain only propositions. Shared integer
 execution and safety helpers are in `ASM/Support.v`. Deductions use
 `unfold_at`, regular-program contract rules and checked continuation backlinks.

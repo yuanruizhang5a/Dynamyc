@@ -4,12 +4,12 @@ Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licen
 
 LPL implements the agreed G3FOPL syntax, semantics, rule kernels, local
 generation, and certification bridge using Rocq 9.1 and its standard library.
-The [primitive-formula revision](revise-261022-2-implementation.md) keeps nine
+The [primitive-formula revision](../Scripts/LPL_scripts/revise-261022-2-implementation.md) keeps nine
 primitive constructors and defines the remaining operators as abbreviations.
-The [earlier 2026-10-22 revision](revise-261022-plan.md) adds user-declared sorts, typed
+The [earlier 2026-10-22 revision](../Scripts/LPL_scripts/revise-261022-plan.md) adds user-declared sorts, typed
 functions/predicates, and reusable sequential/parallel label updates. The
 controlling trace and quantifier decisions remain D1–D4 in the
-[original plan](IMPLEMENTATION_PLAN.md).
+[original plan](../Scripts/LPL_scripts/IMPLEMENTATION_PLAN.md).
 The generic `Cyclic/` directory is unchanged.
 
 [ASM/](ASM/README.md) defines finite abstract state machines and compiles their
@@ -131,7 +131,7 @@ primitive constructors directly.
 
 [PrimitiveSyntax.v](Benchmarks/PrimitiveSyntax.v) checks the nine-constructor
 boundary, alias expansion, overlapping rule selection, typed capture avoidance,
-empty traces, and legal occurrence tags. The [theory note](Theory/revise-261022-2-primitives.md)
+empty traces, and legal occurrence tags. The [theory note](../Scripts/LPL_scripts/Theory/revise-261022-2-primitives.md)
 explains the refactor and its preservation obligations.
 
 ## Variables and updates
@@ -296,7 +296,7 @@ There are no admitted proofs or project-defined soundness axioms. The reported
 standard-library principles are classical excluded middle, definite and
 indefinite description, and functional extensionality. Explicit abstract
 signature/model parameters carry no constructor or predicate-induction laws.
-The [mathematical extension note](Theory/revise-261022-extension.md) records
+The [mathematical extension note](../Scripts/LPL_scripts/Theory/revise-261022-extension.md) records
 the local KeY source correspondence and the internal typed-value representation.
 
 Completeness, proof search, acceptance of all pathwise manuscript traces,

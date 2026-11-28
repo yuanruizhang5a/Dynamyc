@@ -1,7 +1,7 @@
 {
   "revision": "2026-10-22",
   "status": "verified",
-  "plan": "revise-261022-plan.md",
+  "plan": "../Scripts/LPL_scripts/revise-261022-plan.md",
   "baseline": "revise-261022-baseline.json",
   "benchmark_report": "validation-logs/20261022T031202920183Z/BENCHMARK_RESULTS.json",
   "benchmark_run_utc": "20261022T031317489024Z",
