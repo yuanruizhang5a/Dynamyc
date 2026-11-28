@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: LGPL-2.1-only -->
-# Dynamyc-draft
+# Dynamyc
 
 A Rocq formalization of first-order labelled process logic (LPL), a generic
 cyclic-proof framework, and finite abstract state machines (ASMs). The development
@@ -85,9 +85,9 @@ Useful compatibility targets include `lpl`, `lpl-common`, `lpl-asm`,
 The executable text file previews its selections by default:
 
 ```sh
-./remove-redundant-files.txt
-./remove-redundant-files.txt --apply
-# Alternatively: python3 remove-redundant-files.txt --apply
+./Scripts/remove-redundant-files.txt
+./Scripts/remove-redundant-files.txt --apply
+# Alternatively: python3 Scripts/remove-redundant-files.txt --apply
 ```
 
 It selects Rocq compilation products, Python caches, manual build directories,
@@ -112,7 +112,7 @@ recorded `Print Assumptions` output for each theorem's assumptions.
 
 ## License
 
-Copyright (c) Dynamyc-draft contributors.
+Copyright (c) Dynamyc contributors.
 Each contributor retains copyright in their respective contributions.
 
 The repository's original material is licensed under the **GNU Lesser General
@@ -130,7 +130,7 @@ Documentation in `Cyclic/tex/`, `LPL/tex/` and `LPL/ASM/tex/` is licensed under
 manual text, LaTeX sources and styles, documentation Markdown, generated
 declaration indexes and source maps, and rendered manuals such as PDFs. See
 [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0) for the complete license text. When sharing
-or adapting these documents, credit the Dynamyc-draft contributors, retain
+or adapting these documents, credit the Dynamyc contributors, retain
 supplied attribution notices, link to the license and indicate changes.
 Rocq examples (`*.v`), Python checkers and Makefiles in these directories remain
 under `LGPL-2.1-only`; code excerpts retain their source-code license.

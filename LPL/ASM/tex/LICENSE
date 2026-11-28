@@ -1,12 +1,12 @@
 Documentation in this directory is licensed under Creative Commons Attribution
 4.0 International (SPDX: CC-BY-4.0).
 
-Copyright (c) Dynamyc-draft contributors. Each contributor retains copyright in
+Copyright (c) Dynamyc contributors. Each contributor retains copyright in
 their respective contributions.
 
 This covers the manual text, LaTeX sources and styles, documentation Markdown,
 generated declaration indexes and source maps, and rendered manuals such as PDFs.
-Credit the Dynamyc-draft contributors, retain supplied attribution notices,
+Credit the Dynamyc contributors, retain supplied attribution notices,
 link to the license and indicate changes when sharing or adapting the material.
 
 Full license: ../../../LICENSE-CC-BY-4.0
