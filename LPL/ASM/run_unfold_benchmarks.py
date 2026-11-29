@@ -84,7 +84,7 @@ def main() -> int:
     for name, evidence in BENCHMARKS.items():
         source = f"LPL/ASM/Benchmarks/{name}.v"
         command = ["timeout", "--signal=KILL", "600s", "rocq", "compile",
-                   "-Q", ".", "CyclistRocq", source]
+                   "-Q", ".", "Dynamyc", source]
         row = run(command, logs / f"{name}.txt")
         output = (logs / f"{name}.txt").read_text()
         row.update(benchmark=name, source=source, evidence=evidence,
@@ -95,8 +95,8 @@ def main() -> int:
     passed = sum(row["exit_status"] == 0 for row in records)
     kernel = None
     if args.kernel_check and passed == len(records):
-        command = ["timeout", "--signal=KILL", "600s", "rocq", "check", "-silent", "-Q", ".", "CyclistRocq"]
-        command += [f"CyclistRocq.LPL.ASM.Benchmarks.{name}" for name in BENCHMARKS]
+        command = ["timeout", "--signal=KILL", "600s", "rocq", "check", "-silent", "-Q", ".", "Dynamyc"]
+        command += [f"Dynamyc.LPL.ASM.Benchmarks.{name}" for name in BENCHMARKS]
         kernel = run(command, logs / "kernel-check.txt")
         print(f"Kernel check: exit {kernel['exit_status']}, {kernel['elapsed_seconds']:.3f}s", flush=True)
     sources = sorted(HERE.glob("*.v")) + sorted((HERE / "Cases").glob("*.v"))

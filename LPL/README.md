@@ -53,7 +53,7 @@ Rocq functor applications generate distinct inductive types. Create one kernel
 and pass that same module to generation and certification:
 
 ```coq
-From CyclistRocq.LPL Require Import Signature Rules RuleGeneration Certification.
+From Dynamyc.LPL Require Import Signature Rules RuleGeneration Certification.
 
 Module MyKernel.
   Module Core := MakeRules MySignature.

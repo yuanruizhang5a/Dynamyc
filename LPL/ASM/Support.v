@@ -2,8 +2,8 @@
    Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. *)
 (** Shared integer kernel and small LPL execution/invariant proof helpers. *)
 From Stdlib Require Import List ZArith Lia.
-From CyclistRocq.LPL.Benchmarks Require Export Support.
-From CyclistRocq.LPL.ASM Require Import Properties.
+From Dynamyc.LPL.Benchmarks Require Export Support.
+From Dynamyc.LPL.ASM Require Import Properties.
 Import ListNotations.
 Module Export Theory := MakeASMProperties ZSignature ZKernel.
 

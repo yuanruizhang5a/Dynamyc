@@ -6,8 +6,10 @@ cyclic-proof framework, and finite abstract state machines (ASMs). The developme
 connects checked finite proof graphs to semantic soundness certificates. It also
 includes executable examples, benchmark runners, and two LaTeX reference manuals.
 
-The Rocq library namespace is `CyclistRocq` (retained from the original project).
+The Rocq library namespace is `Dynamyc` (`-Q . Dynamyc`).
 This checkout builds independently; commands below run from its root.
+After a namespace change, run `make proofs` to rebuild compiled proof objects.
+Archived validation reports and logs retain their original namespace and hashes.
 
 ## Repository layout
 

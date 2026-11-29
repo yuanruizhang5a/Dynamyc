@@ -37,7 +37,7 @@ loop: check
 check-rocq:
 	$(MAKE) -C ../../.. lpl-asm-common
 	mkdir -p build
-	timeout --signal=KILL 600s rocq compile -Q ../../.. CyclistRocq quickstart.v > build/quickstart.log 2>&1 || { cat build/quickstart.log; exit 1; }
+	timeout --signal=KILL 600s rocq compile -Q ../../.. Dynamyc quickstart.v > build/quickstart.log 2>&1 || { cat build/quickstart.log; exit 1; }
 	@echo "Quickstart compiled; Rocq output is in build/quickstart.log"
 
 # Deliberately no deleting clean target: project policy preserves files.

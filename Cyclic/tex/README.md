@@ -52,7 +52,7 @@ make check-rocq
 
 This requires Rocq (validated with 9.1.0). It builds only the two generic modules
 through the parent Makefile, then compiles the example with
-`-Q ../.. CyclistRocq`. Example compilation artifacts and `quickstart.log` stay
+`-Q ../.. Dynamyc`. Example compilation artifacts and `quickstart.log` stay
 in `build/`; the core build uses its existing artifact locations. The log also
 contains `Print Assumptions addition_zero_from_cycle` output. The documentation
 checks and PDF build do not implicitly compile Rocq.

@@ -6,7 +6,7 @@
     program composition. The final one-node certificate shows how even a
     simple generated axiom reaches validity through [raw_check_sound]. *)
 From Stdlib Require Import List ZArith Lia.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 
 (** World name 0 and world name 1 denote different states. Label append

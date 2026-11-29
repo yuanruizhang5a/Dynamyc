@@ -8,7 +8,7 @@
     The final validity is a first-state observation, not an all-state safety
     claim; CounterLoop.v and NestedProgram.v prove the latter kind. *)
 From Stdlib Require Import List ZArith.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Definition s0 := constant_state 0.
 Definition s1 := write M s0 0 (zvalue 1).

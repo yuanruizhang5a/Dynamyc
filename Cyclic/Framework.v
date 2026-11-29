@@ -6,7 +6,7 @@ From Stdlib Require Import Wellfounded.Lexicographic_Product.
 From Stdlib Require Import Wellfounded.Inverse_Image.
 From Stdlib Require Import Arith.Wf_nat.
 
-From CyclistRocq.Cyclic Require Import Relations.
+From Dynamyc.Cyclic Require Import Relations.
 
 Import ListNotations.
 Open Scope string_scope.

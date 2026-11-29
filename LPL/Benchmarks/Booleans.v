@@ -7,7 +7,7 @@
     uses implication-right, node 1 disjunction-right, and node 2 identity.
     [vm_compute] verifies these fixed choices; it does not search for them. *)
 From Stdlib Require Import List String.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Open Scope string_scope.
 Definition modal := Box (Test Truth) Truth.

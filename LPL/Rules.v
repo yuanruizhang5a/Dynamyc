@@ -18,7 +18,7 @@
     are still checked by Rocq, not trusted assertions. *)
 From Stdlib Require Import List Bool Arith Lia String Classical_Prop Permutation.
 From Stdlib Require Import Logic.ClassicalDescription Logic.ClassicalEpsilon.
-From CyclistRocq.LPL Require Import Signature Syntax Semantics Progress.
+From Dynamyc.LPL Require Import Signature Syntax Semantics Progress.
 Import ListNotations.
 Open Scope string_scope.
 Open Scope list_scope.

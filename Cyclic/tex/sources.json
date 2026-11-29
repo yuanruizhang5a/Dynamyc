@@ -2,9 +2,9 @@
   "format_version": 1,
   "description": "Reviewed Cyclic framework reference source snapshot; SHA-256 of Rocq sources.",
   "files": {
-    "Cyclic/Framework.v": "9f8ed6f6a9446d71c89ed87019a9bf6d25a35fb43ea599f84e92816441b5099f",
+    "Cyclic/Framework.v": "869db4971a24be3edf9e6fb7d116ad5925a3e07c2f5b165b3dbf2494095d438a",
     "Cyclic/Relations.v": "592678dc67b50d9004d8a8ad9d948463a0aa488649f81cb094a33b7b9fed1891",
-    "Cyclic/tex/quickstart.v": "780f2a4728d626d668f2598ed0ab7da589680d2bf2417120be6884ffcdb2410a"
+    "Cyclic/tex/quickstart.v": "69ffc4c110caedee218b132cad9217645af92d27a034e7f5ba762b4c17bc1914"
   },
   "references": [
     {

@@ -7,7 +7,7 @@
     finite iteration count with InvariantSupport.v, then translate all-state
     safety into the object-language [Always] postcondition. *)
 From Stdlib Require Import List ZArith Lia.
-From CyclistRocq.LPL.Benchmarks Require Import Support InvariantSupport.
+From Dynamyc.LPL.Benchmarks Require Import Support InvariantSupport.
 Import ListNotations Generation Cert.
 
 Definition positive := Pred 2 [zero;x].

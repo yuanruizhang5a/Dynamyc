@@ -8,7 +8,7 @@
     This example links update semantics, generated rules, trace metadata and
     certification in one acyclic proof. Booleans.v is a smaller introduction. *)
 From Stdlib Require Import List Bool Arith ZArith String.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Open Scope string_scope.
 Open Scope list_scope.

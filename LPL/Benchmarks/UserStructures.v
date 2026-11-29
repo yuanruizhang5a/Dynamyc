@@ -7,7 +7,7 @@
     The final generated six-node certificate observes the state after a heap
     assignment, using the unchanged cyclic certification bridge. *)
 From Stdlib Require Import List Bool ZArith String.
-From CyclistRocq.LPL Require Import Signature Rules RuleGeneration Certification.
+From Dynamyc.LPL Require Import Signature Rules RuleGeneration Certification.
 Import ListNotations.
 Open Scope string_scope.
 

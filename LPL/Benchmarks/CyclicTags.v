@@ -7,9 +7,9 @@
     labels and context order stay exact; the witness must now follow the
     changed occurrence name at node 11. *)
 From Stdlib Require Import List Bool Arith.
-From CyclistRocq.LPL.Benchmarks Require Import Support Cyclic.
+From Dynamyc.LPL.Benchmarks Require Import Support Cyclic.
 Import ListNotations Generation Cert.
-Module PrefixCycle := CyclistRocq.LPL.Benchmarks.Cyclic.
+Module PrefixCycle := Dynamyc.LPL.Benchmarks.Cyclic.
 Definition root := PrefixCycle.root.
 Definition retagged := rename_tags (rename_lookup [(0,7)]) root.
 (** [BacklinkTags] returns a local nonprogressing rule. It can be used by

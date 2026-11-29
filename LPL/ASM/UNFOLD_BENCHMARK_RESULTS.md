@@ -1,17 +1,17 @@
 # Local-unfolding benchmark results
 
-UTC: `20261030T203159030112Z`. **5/5 passed.**
+UTC: `20261129T001631073835Z`. **5/5 passed.**
 
 Each unit uses `timeout --signal=KILL 600s`. State descriptions contain only propositions.
 Source audit: no whole-machine compiler declarations/calls or binding fields in active Rocq sources.
 
 | Benchmark | Seconds | Exit | Evidence | Compiler / assumptions |
 | --- | ---: | ---: | --- | --- |
-| StraightLine | 1.037 | 0 | proposition-only machine; local unfold/sequence proof; checked acyclic graph; concrete run, all-depth safety, final 2, source rejection | [log](benchmarks-log/20261030T203159030112Z/StraightLine.txt) |
-| Branching | 1.057 | 0 | unconditional and conditional machines; two checked graphs; both outcomes, guard rejection, all-depth safety | [log](benchmarks-log/20261030T203159030112Z/Branching.txt) |
-| Counter | 1.502 | 0 | countdown; actual backlink and checked progress; all-depth safety and Box/Always; final zero; complete run for every natural input | [log](benchmarks-log/20261030T203159030112Z/Counter.txt) |
-| Cycle | 2.103 | 0 | two-state cycle; prefix and terminal graphs with actual backlinks; arbitrary rounds; prefix safety; terminal impossibility | [log](benchmarks-log/20261030T203159030112Z/Cycle.txt) |
-| Validation | 1.244 | 0 | positive/negative cases; terminal stutter, absent paths, contradictory description, sorts/arity/purity; stalled cycle and exhausted builder rejected | [log](benchmarks-log/20261030T203159030112Z/Validation.txt) |
+| StraightLine | 0.936 | 0 | proposition-only machine; local unfold/sequence proof; checked acyclic graph; concrete run, all-depth safety, final 2, source rejection | [log](benchmarks-log/20261129T001631073835Z/StraightLine.txt) |
+| Branching | 1.013 | 0 | unconditional and conditional machines; two checked graphs; both outcomes, guard rejection, all-depth safety | [log](benchmarks-log/20261129T001631073835Z/Branching.txt) |
+| Counter | 1.371 | 0 | countdown; actual backlink and checked progress; all-depth safety and Box/Always; final zero; complete run for every natural input | [log](benchmarks-log/20261129T001631073835Z/Counter.txt) |
+| Cycle | 1.990 | 0 | two-state cycle; prefix and terminal graphs with actual backlinks; arbitrary rounds; prefix safety; terminal impossibility | [log](benchmarks-log/20261129T001631073835Z/Cycle.txt) |
+| Validation | 1.171 | 0 | positive/negative cases; terminal stutter, absent paths, contradictory description, sorts/arity/purity; stalled cycle and exhausted builder rejected | [log](benchmarks-log/20261129T001631073835Z/Validation.txt) |
 
 ## Checked proof graphs
 
@@ -27,9 +27,9 @@ Source audit: no whole-machine compiler declarations/calls or binding fields in 
 | Contradictory | 6 | 0 |
 | Disconnected | 4 | 0 |
 
-[Common build](benchmarks-log/20261030T203159030112Z/common.txt): exit 0.
+[Common build](benchmarks-log/20261129T001631073835Z/common.txt): exit 0.
 
-[Independent kernel check](benchmarks-log/20261030T203159030112Z/kernel-check.txt): exit 0, 34.262s.
+[Independent kernel check](benchmarks-log/20261129T001631073835Z/kernel-check.txt): exit 0, 32.482s.
 
 ## Proof scope
 

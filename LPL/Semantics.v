@@ -16,7 +16,7 @@
 From Stdlib Require Import List Bool Arith Lia Classical_Prop Classical_Pred_Type.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 From Stdlib Require Import Logic.ClassicalDescription Logic.Eqdep_dec.
-From CyclistRocq.LPL Require Import Signature Syntax.
+From Dynamyc.LPL Require Import Signature Syntax.
 Import ListNotations.
 
 Module MakeSemantics (S : SIGNATURE).

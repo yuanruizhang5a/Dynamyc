@@ -14,7 +14,7 @@
     computations to propositions. [Defined] keeps equality decisions and
     other computational proofs transparent so generators can reduce them. *)
 From Stdlib Require Import List Bool Arith Lia.
-From CyclistRocq.LPL Require Import Signature.
+From Dynamyc.LPL Require Import Signature.
 Import ListNotations.
 
 Module MakeSyntax (S : SIGNATURE).

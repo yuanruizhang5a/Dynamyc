@@ -4,7 +4,7 @@
     The Cyclic framework is unchanged. This bridge is shared by the
     continuation-goal instance, whose worlds still contain LPL executions. *)
 From Stdlib Require Import List Bool Arith Lia String Classical_Prop.
-From CyclistRocq.Cyclic Require Import Framework.
+From Dynamyc.Cyclic Require Import Framework.
 Import ListNotations.
 Module Type CHECKABLE_THEORY.
   Include THEORY.

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-only
 # Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root.
--Q . CyclistRocq
+-Q . Dynamyc
 Cyclic/Framework.v
 Cyclic/Relations.v
 LPL/ASM/Benchmarks/Branching.v

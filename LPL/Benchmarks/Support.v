@@ -8,7 +8,7 @@
     Booleans.v shows a small complete graph using these helpers; Cyclic.v
     adds a real backlink and a manually supplied progress witness. *)
 From Stdlib Require Import List Bool Arith ZArith Lia String.
-From CyclistRocq.LPL Require Import Signature Semantics Rules RuleGeneration Certification.
+From Dynamyc.LPL Require Import Signature Semantics Rules RuleGeneration Certification.
 Import ListNotations.
 Open Scope string_scope.
 Open Scope list_scope.

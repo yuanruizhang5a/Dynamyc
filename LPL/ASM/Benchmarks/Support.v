@@ -2,8 +2,8 @@
    Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. *)
 (** Shared kernel and case declarations for local continuation proofs. *)
 From Stdlib Require Import List ZArith Lia.
-From CyclistRocq.LPL.ASM Require Export Support.
-From CyclistRocq.LPL.ASM Require Export Continuations.
+From Dynamyc.LPL.ASM Require Export Support.
+From Dynamyc.LPL.ASM Require Export Continuations.
 Import ListNotations.
 Module Engine := MakeContinuations ZSignature ZKernel.
 

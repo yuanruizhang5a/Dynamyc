@@ -7,8 +7,8 @@
     demonstrates that symbol types themselves need not be natural numbers.
     The final example rules out treating semantic functions as constructors. *)
 From Stdlib Require Import List Bool ZArith.
-From CyclistRocq.LPL Require Import Signature Rules RuleGeneration Certification.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL Require Import Signature Rules RuleGeneration Certification.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations.
 Module Type ARBITRARY_MODEL.
   (** These parameters provide neither decidable semantic truth nor algebraic

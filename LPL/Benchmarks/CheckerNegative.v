@@ -7,7 +7,7 @@
     builder/structural/witness checks reject them. No invalid soundness lemma
     is postulated, and a successful [build_ok] is never used as validity. *)
 From Stdlib Require Import List Bool Arith String.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Open Scope string_scope.
 Definition root := Jdg [] [traced l0 (Box (Test Truth) Falsity) 0].

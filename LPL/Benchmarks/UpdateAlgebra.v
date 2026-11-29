@@ -2,7 +2,7 @@
    Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. *)
 (** * Snapshot updates, explicit rewrites, and a generated conversion proof *)
 From Stdlib Require Import List Bool ZArith String.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Open Scope string_scope.
 Definition input := write M (constant_state 1) 1 (zvalue 2).

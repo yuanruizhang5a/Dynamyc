@@ -13,7 +13,7 @@
     check the generator interface; they do not establish proof-search
     completeness or decide whether rejected goals are false. *)
 From Stdlib Require Import List Bool Arith ZArith String.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Open Scope string_scope.
 Open Scope list_scope.

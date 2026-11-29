@@ -6,7 +6,7 @@
     and updates occur only in transition instructions. Reuse the caller's
     kernel and interpret unfolded programs using LPL's [program_holds]. *)
 From Stdlib Require Import List Bool Arith.
-From CyclistRocq.LPL Require Import Signature Rules.
+From Dynamyc.LPL Require Import Signature Rules.
 Import ListNotations.
 
 Module MakeASM (S : SIGNATURE) (Kernel : KERNEL S).

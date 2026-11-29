@@ -2,6 +2,9 @@
 Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. -->
 # LPL implementation validation
 
+Commands below use the current `Dynamyc` namespace. Dated results and JSON
+manifests describe their recorded revisions, before the namespace migration.
+
 ## Current revision: primitive formulas with direct rule recognition (2026-10-22)
 
 The [requested revision](../Scripts/LPL_scripts/revise-261022-2-plan.md) and the user's direct-dispatch
@@ -57,7 +60,7 @@ Reproduce the affected checks from `Rocq-copy/`:
 
 ```sh
 make lpl-benchmarks
-timeout --signal=KILL 600s rocq check -silent -Q . CyclistRocq CyclistRocq.LPL.Syntax CyclistRocq.LPL.Benchmarks.PrimitiveSyntax CyclistRocq.LPL.Benchmarks.CyclicTags CyclistRocq.LPL.Benchmarks.Quantifiers CyclistRocq.LPL.Benchmarks.NestedProgram CyclistRocq.LPL.Benchmarks.UserStructures CyclistRocq.LPL.Benchmarks.UpdateAlgebra
+timeout --signal=KILL 600s rocq check -silent -Q . Dynamyc Dynamyc.LPL.Syntax Dynamyc.LPL.Benchmarks.PrimitiveSyntax Dynamyc.LPL.Benchmarks.CyclicTags Dynamyc.LPL.Benchmarks.Quantifiers Dynamyc.LPL.Benchmarks.NestedProgram Dynamyc.LPL.Benchmarks.UserStructures Dynamyc.LPL.Benchmarks.UpdateAlgebra
 ```
 
 ## Historical validation: typed structures and label updates (2026-10-22)
@@ -114,7 +117,7 @@ Reproduce the build and kernel check from `Rocq-copy/`:
 
 ```sh
 make lpl-benchmarks
-timeout --signal=KILL 600s rocq check -silent -Q . CyclistRocq CyclistRocq.LPL.Syntax CyclistRocq.LPL.Benchmarks.CyclicTags CyclistRocq.LPL.Benchmarks.Quantifiers CyclistRocq.LPL.Benchmarks.NestedProgram CyclistRocq.LPL.Benchmarks.UserStructures CyclistRocq.LPL.Benchmarks.UpdateAlgebra
+timeout --signal=KILL 600s rocq check -silent -Q . Dynamyc Dynamyc.LPL.Syntax Dynamyc.LPL.Benchmarks.CyclicTags Dynamyc.LPL.Benchmarks.Quantifiers Dynamyc.LPL.Benchmarks.NestedProgram Dynamyc.LPL.Benchmarks.UserStructures Dynamyc.LPL.Benchmarks.UpdateAlgebra
 ```
 
 ## Historical validation: original single-sort implementation (2026-10-16)
@@ -186,11 +189,11 @@ it are documented in the report; the cyclic certificate was retained.
 The implementation was also checked independently before annotation with:
 
 ```sh
-timeout --signal=KILL 600s rocq check -silent -Q . CyclistRocq \
-  CyclistRocq.LPL.Syntax \
-  CyclistRocq.LPL.Benchmarks.CyclicTags \
-  CyclistRocq.LPL.Benchmarks.Quantifiers \
-  CyclistRocq.LPL.Benchmarks.NestedProgram
+timeout --signal=KILL 600s rocq check -silent -Q . Dynamyc \
+  Dynamyc.LPL.Syntax \
+  Dynamyc.LPL.Benchmarks.CyclicTags \
+  Dynamyc.LPL.Benchmarks.Quantifiers \
+  Dynamyc.LPL.Benchmarks.NestedProgram
 ```
 
 The check **passed with exit 0 in 26.082 seconds**. It checks the new syntax
@@ -206,8 +209,8 @@ Both regressions passed after build integration, with a 600-second limit:
 
 | Command from `Rocq-copy/` | Seconds | Exit |
 | --- | ---: | ---: |
-| `timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LTL/Examples.v` | 2.266 | 0 |
-| `timeout --signal=KILL 600s rocq compile -Q . CyclistRocq FirstOrder/Search.v` | 134.589 | 0 |
+| `timeout --signal=KILL 600s rocq compile -Q . Dynamyc LTL/Examples.v` | 2.266 | 0 |
+| `timeout --signal=KILL 600s rocq compile -Q . Dynamyc FirstOrder/Search.v` | 134.589 | 0 |
 
 The commands, timings and retained output paths are in
 [Regressions.json](validation-logs/20261016T165938090755Z/Regressions.json).

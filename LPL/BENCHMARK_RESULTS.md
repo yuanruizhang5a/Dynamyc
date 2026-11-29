@@ -1,59 +1,59 @@
 # LPL benchmark results
 
-UTC run: `20261022T074825943600Z`. **18/18 units passed.**
+UTC run: `20261129T001642770465Z`. **18/18 units passed.**
 
 ```text
 The Rocq Prover, version 9.1.0
 compiled with OCaml 4.14.1
 ```
 
-Common dependencies: `make lpl-common`, exit 0, 0.003s.
+Common dependencies: `make lpl-common`, exit 0, 0.017s.
 Every isolated benchmark uses `timeout --signal=KILL 600s`; the limit is never increased.
 
 | Unit | Seconds | Exit | Evidence | Compiler output / assumptions |
 | --- | ---: | ---: | --- | --- |
-| PrimitiveSyntax | 0.716 | 0 | nine-constructor syntax, definitional aliases, independent primitive/derived pattern matches on both sides, typed capture avoidance, tags and empty-trace semantics | [log](benchmark-logs/20261022T074825943600Z/PrimitiveSyntax.txt) |
-| Labels | 0.475 | 0 | D1/D4, units, differing states, overlap; 1-node certificate | [log](benchmark-logs/20261022T074825943600Z/Labels.txt) |
-| Signatures | 6.417 | 0 | arbitrary models and independent Boolean signature; leaf certificates | [log](benchmark-logs/20261022T074825943600Z/Signatures.txt) |
-| Updates | 0.431 | 0 | identity, changed/dependent assignments, intermediate states; pure certificate | [log](benchmark-logs/20261022T074825943600Z/Updates.txt) |
-| UserStructures | 2.851 | 0 | integer/Boolean/function-valued heap sorts, typing/freshness rejection, carrier quantification, snapshot writes; 6-node heap assignment and 2-node heap-quantifier certificates | [log](benchmark-logs/20261022T074825943600Z/UserStructures.txt) |
-| UpdateAlgebra | 0.558 | 0 | snapshot swap versus sequence, duplicate/frame/nested writes, all rewrite laws and invalid selectors; 3-node generated conversion certificate | [log](benchmark-logs/20261022T074825943600Z/UpdateAlgebra.txt) |
-| Tests | 0.535 | 0 | successful/failed and trace-sensitive tests; 2-node certificate | [log](benchmark-logs/20261022T074825943600Z/Tests.txt) |
-| RegularPrograms | 0.474 | 0 | sequence, choice, zero/one/nested finite iteration; semantic validity | [log](benchmark-logs/20261022T074825943600Z/RegularPrograms.txt) |
-| Booleans | 0.509 | 0 | mixed modal Boolean formula; 3-node certificate | [log](benchmark-logs/20261022T074825943600Z/Booleans.txt) |
-| Quantifiers | 0.521 | 0 | capture avoidance, shadowing, eigenvariables; 2-node certificate | [log](benchmark-logs/20261022T074825943600Z/Quantifiers.txt) |
-| Temporal | 0.455 | 0 | immediate/postponed suffix, dual, first, next-at-end, sum measure; certificate | [log](benchmark-logs/20261022T074825943600Z/Temporal.txt) |
-| AssignmentChange | 0.513 | 0 | changed next-state value; 6-node certificate, 1 distinct tag | [log](benchmark-logs/20261022T074825943600Z/AssignmentChange.txt) |
-| RuleCoverage | 0.952 | 0 | 50 exact rule/request premise shapes, positive/negative syntax checks | [log](benchmark-logs/20261022T074825943600Z/RuleCoverage.txt) |
-| CheckerNegative | 0.441 | 0 | open/dangling/mismatched graphs, absent tags, closed nonprogressing cycle | [log](benchmark-logs/20261022T074825943600Z/CheckerNegative.txt) |
-| Cyclic | 0.742 | 0 | 11-node star cycle, real backlink, 1 distinct tag, explicit potential | [log](benchmark-logs/20261022T074825943600Z/Cyclic.txt) |
-| CyclicTags | 0.883 | 0 | 12-node star cycle, explicit tag-renaming backlink, 2 distinct tags | [log](benchmark-logs/20261022T074825943600Z/CyclicTags.txt) |
-| CounterLoop | 0.565 | 0 | guarded integer decrement loop, every visited state and finite stopping point | [log](benchmark-logs/20261022T074825943600Z/CounterLoop.txt) |
-| NestedProgram | 2.790 | 0 | nested sequence/choice/star, arbitrary uninterpreted predicate of unchanged variable | [log](benchmark-logs/20261022T074825943600Z/NestedProgram.txt) |
+| PrimitiveSyntax | 0.684 | 0 | nine-constructor syntax, definitional aliases, independent primitive/derived pattern matches on both sides, typed capture avoidance, tags and empty-trace semantics | [log](benchmark-logs/20261129T001642770465Z/PrimitiveSyntax.txt) |
+| Labels | 0.446 | 0 | D1/D4, units, differing states, overlap; 1-node certificate | [log](benchmark-logs/20261129T001642770465Z/Labels.txt) |
+| Signatures | 6.239 | 0 | arbitrary models and independent Boolean signature; leaf certificates | [log](benchmark-logs/20261129T001642770465Z/Signatures.txt) |
+| Updates | 0.439 | 0 | identity, changed/dependent assignments, intermediate states; pure certificate | [log](benchmark-logs/20261129T001642770465Z/Updates.txt) |
+| UserStructures | 2.751 | 0 | integer/Boolean/function-valued heap sorts, typing/freshness rejection, carrier quantification, snapshot writes; 6-node heap assignment and 2-node heap-quantifier certificates | [log](benchmark-logs/20261129T001642770465Z/UserStructures.txt) |
+| UpdateAlgebra | 0.506 | 0 | snapshot swap versus sequence, duplicate/frame/nested writes, all rewrite laws and invalid selectors; 3-node generated conversion certificate | [log](benchmark-logs/20261129T001642770465Z/UpdateAlgebra.txt) |
+| Tests | 0.495 | 0 | successful/failed and trace-sensitive tests; 2-node certificate | [log](benchmark-logs/20261129T001642770465Z/Tests.txt) |
+| RegularPrograms | 0.441 | 0 | sequence, choice, zero/one/nested finite iteration; semantic validity | [log](benchmark-logs/20261129T001642770465Z/RegularPrograms.txt) |
+| Booleans | 0.497 | 0 | mixed modal Boolean formula; 3-node certificate | [log](benchmark-logs/20261129T001642770465Z/Booleans.txt) |
+| Quantifiers | 0.504 | 0 | capture avoidance, shadowing, eigenvariables; 2-node certificate | [log](benchmark-logs/20261129T001642770465Z/Quantifiers.txt) |
+| Temporal | 0.451 | 0 | immediate/postponed suffix, dual, first, next-at-end, sum measure; certificate | [log](benchmark-logs/20261129T001642770465Z/Temporal.txt) |
+| AssignmentChange | 0.501 | 0 | changed next-state value; 6-node certificate, 1 distinct tag | [log](benchmark-logs/20261129T001642770465Z/AssignmentChange.txt) |
+| RuleCoverage | 0.928 | 0 | 50 exact rule/request premise shapes, positive/negative syntax checks | [log](benchmark-logs/20261129T001642770465Z/RuleCoverage.txt) |
+| CheckerNegative | 0.339 | 0 | open/dangling/mismatched graphs, absent tags, closed nonprogressing cycle | [log](benchmark-logs/20261129T001642770465Z/CheckerNegative.txt) |
+| Cyclic | 0.705 | 0 | 11-node star cycle, real backlink, 1 distinct tag, explicit potential | [log](benchmark-logs/20261129T001642770465Z/Cyclic.txt) |
+| CyclicTags | 0.853 | 0 | 12-node star cycle, explicit tag-renaming backlink, 2 distinct tags | [log](benchmark-logs/20261129T001642770465Z/CyclicTags.txt) |
+| CounterLoop | 0.450 | 0 | guarded integer decrement loop, every visited state and finite stopping point | [log](benchmark-logs/20261129T001642770465Z/CounterLoop.txt) |
+| NestedProgram | 2.542 | 0 | nested sequence/choice/star, arbitrary uninterpreted predicate of unchanged variable | [log](benchmark-logs/20261129T001642770465Z/NestedProgram.txt) |
 
 ## Commands
 
-Commands ran from `Rocq-copy/`, after compiling common dependencies.
+Commands ran from `the Dynamyc project root/`, after compiling common dependencies.
 
 ```sh
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/PrimitiveSyntax.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/Labels.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/Signatures.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/Updates.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/UserStructures.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/UpdateAlgebra.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/Tests.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/RegularPrograms.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/Booleans.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/Quantifiers.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/Temporal.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/AssignmentChange.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/RuleCoverage.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/CheckerNegative.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/Cyclic.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/CyclicTags.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/CounterLoop.v
-timeout --signal=KILL 600s rocq compile -Q . CyclistRocq LPL/Benchmarks/NestedProgram.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/PrimitiveSyntax.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/Labels.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/Signatures.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/Updates.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/UserStructures.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/UpdateAlgebra.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/Tests.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/RegularPrograms.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/Booleans.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/Quantifiers.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/Temporal.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/AssignmentChange.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/RuleCoverage.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/CheckerNegative.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/Cyclic.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/CyclicTags.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/CounterLoop.v
+timeout --signal=KILL 600s rocq compile -Q . Dynamyc LPL/Benchmarks/NestedProgram.v
 ```
 
 ## Scope and assumptions
@@ -73,10 +73,10 @@ During the original single-sort implementation, an initial Cyclic.v run hit the 
 ## Immutable framework
 
 ```text
-Cyclic/Framework.v  b9f93e89931a196bb1d2f7649f240cb65920ed972fa02a2ae4af46a2e7a3ce02
-Cyclic/Relations.v  85f1f25747e3eb661f24f50b6a9e6aae3cbcb173169bb7bfb6d06ac7addeb90f
+Cyclic/Framework.v  869db4971a24be3edf9e6fb7d116ad5925a3e07c2f5b165b3dbf2494095d438a
+Cyclic/Relations.v  592678dc67b50d9004d8a8ad9d948463a0aa488649f81cb094a33b7b9fed1891
 ```
 
-The complete Cyclic directory also matched the pre-implementation file manifest during the implementation audit.
+The hashes above use the Dynamyc namespace migration baseline. Historical pre-implementation byte-preservation claims apply to the original implementation audit, before this migration.
 
 See [VALIDATION.md](VALIDATION.md) for the independent kernel check, existing-theory regressions, and source-scope audit.

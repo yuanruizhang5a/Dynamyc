@@ -8,7 +8,7 @@
     executable examples below protect that interface and the empty-trace,
     typed-substitution and occurrence-tag boundaries. *)
 From Stdlib Require Import List Bool String.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Open Scope string_scope.
 

@@ -8,7 +8,7 @@
     substitutions bring that branch back to an earlier exact judgment.
     The source-level proof never invokes a graph or witness search. *)
 From Stdlib Require Import List Bool Arith ZArith String.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Open Scope string_scope.
 Open Scope list_scope.

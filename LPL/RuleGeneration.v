@@ -13,7 +13,7 @@
     the result really belongs to the caller's requested judgment. A [None]
     result means no verified candidate was generated, not semantic falsity. *)
 From Stdlib Require Import List Bool Arith String Lia Permutation.
-From CyclistRocq.LPL Require Import Signature Rules.
+From Dynamyc.LPL Require Import Signature Rules.
 Import ListNotations.
 Open Scope string_scope.
 Open Scope list_scope.

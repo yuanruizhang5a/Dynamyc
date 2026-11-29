@@ -7,7 +7,7 @@
     why substitution renames binders and why eigenvariable freshness must
     inspect labels as well as formula bodies and surrounding contexts. *)
 From Stdlib Require Import List ZArith String.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 
 Definition quantified := All 0 (Equal x x).

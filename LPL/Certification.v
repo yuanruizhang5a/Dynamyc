@@ -2,7 +2,7 @@
    Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. *)
 From Stdlib Require Import List Bool Arith Lia String Classical_Prop.
 
-From CyclistRocq.LPL Require Import Signature Rules.
+From Dynamyc.LPL Require Import Signature Rules.
 
 Import ListNotations.
 Open Scope string_scope.

@@ -3,7 +3,7 @@
 # Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root.
 """Compile isolated LPL benchmarks with an unconditional 600-second limit.
 
-Run from Rocq-copy with `make lpl-benchmarks`. Common dependencies are built
+Run from the Dynamyc project root with `make lpl-benchmarks`. Common dependencies are built
 first. This is a build/report utility, not an object-logic proof-search driver.
 It preserves compiler output in timestamped directories and deletes no files.
 """
@@ -39,9 +39,10 @@ BENCHMARKS = [
     ("CounterLoop", "guarded integer decrement loop, every visited state and finite stopping point"),
     ("NestedProgram", "nested sequence/choice/star, arbitrary uninterpreted predicate of unchanged variable"),
 ]
+# Framework baseline for the Dynamyc namespace migration.
 FRAMEWORK_HASHES = {
-    "Cyclic/Framework.v": "b9f93e89931a196bb1d2f7649f240cb65920ed972fa02a2ae4af46a2e7a3ce02",
-    "Cyclic/Relations.v": "85f1f25747e3eb661f24f50b6a9e6aae3cbcb173169bb7bfb6d06ac7addeb90f",
+    "Cyclic/Framework.v": "869db4971a24be3edf9e6fb7d116ad5925a3e07c2f5b165b3dbf2494095d438a",
+    "Cyclic/Relations.v": "592678dc67b50d9004d8a8ad9d948463a0aa488649f81cb094a33b7b9fed1891",
 }
 
 
@@ -74,7 +75,7 @@ def main() -> int:
     records = []
     for name, evidence in BENCHMARKS:
         source = f"LPL/Benchmarks/{name}.v"
-        command = ["timeout", "--signal=KILL", "600s", "rocq", "compile", "-Q", ".", "CyclistRocq", source]
+        command = ["timeout", "--signal=KILL", "600s", "rocq", "compile", "-Q", ".", "Dynamyc", source]
         result, elapsed = run(command)
         (logs / f"{name}.txt").write_text(result.stdout)
         records.append({"benchmark": name, "source": source, "command": command,
@@ -95,7 +96,7 @@ def main() -> int:
     for row in records:
         lines.append(f"| {row['benchmark']} | {row['elapsed_seconds']:.3f} | {row['exit_status']} | "
                      f"{row['evidence']} | [log]({row['log']}) |")
-    lines += ["", "## Commands", "", "Commands ran from `Rocq-copy/`, after compiling common dependencies.", "", "```sh"]
+    lines += ["", "## Commands", "", "Commands ran from `the Dynamyc project root/`, after compiling common dependencies.", "", "```sh"]
     lines += [shlex.join(row["command"]) for row in records]
     lines += ["```", "", "## Scope and assumptions", "",
               "Formulas have nine primitive constructors; Falsity, Disj, Impl, Ex, DualSuffix and Diamond are definitions. PrimitiveSyntax checks their expansions, independent overlapping primitive/derived rule matches, typed capture avoidance, occurrence tags and empty-trace semantics. All requested rule families remain available; generators return proof-backed records and check sorts, arities, pure bodies, labels, tags, conclusions, and edge endpoints. RuleCoverage retains its 50 exact premise-list checks; UserStructures and UpdateAlgebra cover heterogeneous typing, same-sort capture avoidance, vacuous-request rejection, snapshot updates and trace-preserving update rules. Pure goals stop at the caller-supplied proof boundary.", "",
@@ -106,7 +107,7 @@ def main() -> int:
               "During the original single-sort implementation, an initial Cyclic.v run hit the 600-second limit (exit 137) while kernel conversion compared an entire proof-carrying backlink record in an auxiliary existential example. That auxiliary check was replaced with a Boolean check of the node payload and companion index. The real backlink, star graph, semantic rules, certificate, and validity theorem were retained. The final timed run is reported above. No expensive obligation was retried with a larger limit.", "",
               "## Immutable framework", "", "```text"]
     lines += [f"{name}  {digest}" for name, digest in actual_hashes.items()]
-    lines += ["```", "", "The complete Cyclic directory also matched the pre-implementation file manifest during the implementation audit.", "",
+    lines += ["```", "", "The hashes above use the Dynamyc namespace migration baseline. Historical pre-implementation byte-preservation claims apply to the original implementation audit, before this migration.", "",
               "See [VALIDATION.md](VALIDATION.md) for the independent kernel check, existing-theory regressions, and source-scope audit.", ""]
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text("\n".join(lines))

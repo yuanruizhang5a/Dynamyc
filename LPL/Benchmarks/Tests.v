@@ -7,7 +7,7 @@
     tests have no runs: their boxes are vacuous and their diamonds false.
     The last proof constructs a two-node generated certificate for that box. *)
 From Stdlib Require Import List ZArith String.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Open Scope string_scope.
 Definition s := constant_state 0.

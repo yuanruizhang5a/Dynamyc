@@ -2,7 +2,7 @@
    Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. *)
 (** A cyclic, guarded countdown: arbitrary finite input, exit, and safety. *)
 From Stdlib Require Import List ZArith Lia.
-From CyclistRocq.LPL.ASM Require Import Support.
+From Dynamyc.LPL.ASM Require Import Support.
 Import ListNotations.
 Inductive control := Loop | Halt.
 Definition control_eq_dec : forall s t : control, {s=t}+{s<>t}.

@@ -8,8 +8,8 @@
     No state-elimination compiler or separate ASM execution relation is used. *)
 From Stdlib Require Import List Bool Arith Lia String Classical_Prop.
 From Stdlib Require Import Logic.ClassicalEpsilon.
-From CyclistRocq.LPL Require Import Signature Rules.
-From CyclistRocq.LPL.ASM Require Import Properties GraphCertification.
+From Dynamyc.LPL Require Import Signature Rules.
+From Dynamyc.LPL.ASM Require Import Properties GraphCertification.
 Import ListNotations.
 Open Scope string_scope.
 Open Scope list_scope.

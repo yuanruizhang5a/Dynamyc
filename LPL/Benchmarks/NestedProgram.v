@@ -8,8 +8,8 @@
     [Always] states the result at every visited state. This is a direct
     semantic proof and assumes no decision procedure for the predicate. *)
 From Stdlib Require Import List ZArith.
-From CyclistRocq.LPL Require Import Signature Rules RuleGeneration Certification.
-From CyclistRocq.LPL.Benchmarks Require Import Support InvariantSupport.
+From Dynamyc.LPL Require Import Signature Rules RuleGeneration Certification.
+From Dynamyc.LPL.Benchmarks Require Import Support InvariantSupport.
 Import ListNotations.
 
 Module Type PROPERTY.

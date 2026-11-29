@@ -1,0 +1,23 @@
+make -f Makefile.rocq Cyclic/Framework.vo Cyclic/Relations.vo LPL/Certification.vo LPL/Progress.vo LPL/RuleGeneration.vo LPL/Rules.vo LPL/Semantics.vo LPL/Signature.vo LPL/Syntax.vo LPL/ASM/Continuations.vo LPL/ASM/GraphCertification.vo LPL/ASM/Properties.vo LPL/ASM/Support.vo LPL/ASM/Syntax.vo LPL/ASM/Cases/Branching.vo LPL/ASM/Cases/Counter.vo LPL/ASM/Cases/Cycle.vo LPL/ASM/Cases/StraightLine.vo LPL/ASM/Cases/Validation.vo LPL/ASM/Benchmarks/Support.vo
+make[1]: Entering directory '/home/zyr/myCode/Dynamyc'
+make[1]: 'Cyclic/Framework.vo' is up to date.
+make[1]: 'Cyclic/Relations.vo' is up to date.
+make[1]: 'LPL/Certification.vo' is up to date.
+make[1]: 'LPL/Progress.vo' is up to date.
+make[1]: 'LPL/RuleGeneration.vo' is up to date.
+make[1]: 'LPL/Rules.vo' is up to date.
+make[1]: 'LPL/Semantics.vo' is up to date.
+make[1]: 'LPL/Signature.vo' is up to date.
+make[1]: 'LPL/Syntax.vo' is up to date.
+make[1]: 'LPL/ASM/Continuations.vo' is up to date.
+make[1]: 'LPL/ASM/GraphCertification.vo' is up to date.
+make[1]: 'LPL/ASM/Properties.vo' is up to date.
+make[1]: 'LPL/ASM/Support.vo' is up to date.
+make[1]: 'LPL/ASM/Syntax.vo' is up to date.
+make[1]: 'LPL/ASM/Cases/Branching.vo' is up to date.
+make[1]: 'LPL/ASM/Cases/Counter.vo' is up to date.
+make[1]: 'LPL/ASM/Cases/Cycle.vo' is up to date.
+make[1]: 'LPL/ASM/Cases/StraightLine.vo' is up to date.
+make[1]: 'LPL/ASM/Cases/Validation.vo' is up to date.
+make[1]: 'LPL/ASM/Benchmarks/Support.vo' is up to date.
+make[1]: Leaving directory '/home/zyr/myCode/Dynamyc'

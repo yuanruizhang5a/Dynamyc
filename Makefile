@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: LGPL-2.1-only
 .DEFAULT_GOAL := all
 ROCQ ?= rocq
-SOURCES := $(shell find Cyclic LPL -name '*.v')
+SOURCES := $(filter %.v,$(shell cat _CoqProject))
 CORE := $(wildcard Cyclic/*.v LPL/*.v)
 ASM := $(wildcard LPL/ASM/*.v LPL/ASM/Cases/*.v)
 .PHONY: all proofs manuals lpl lpl-common lpl-asm lpl-asm-common lpl-asm-unfold-common lpl-asm-unfold lpl-benchmarks lpl-asm-benchmarks lpl-asm-unfold-benchmarks kernel-check
@@ -24,4 +24,4 @@ lpl-benchmarks:
 lpl-asm-benchmarks lpl-asm-unfold-benchmarks:
 	python3 LPL/ASM/run_unfold_benchmarks.py --kernel-check
 kernel-check: proofs
-	$(ROCQ) check -Q . CyclistRocq $(patsubst %.v,CyclistRocq.%,$(subst /,.,$(SOURCES)))
+	$(ROCQ) check -Q . Dynamyc $(patsubst %.v,Dynamyc.%,$(subst /,.,$(SOURCES)))

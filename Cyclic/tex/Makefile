@@ -28,7 +28,7 @@ cyclic.pdf: $(SOURCES) sources.json
 check-rocq:
 	$(MAKE) -C ../.. Cyclic/Relations.vo Cyclic/Framework.vo
 	mkdir -p build
-	$(ROCQ) compile -Q ../.. CyclistRocq -o build/quickstart.vo quickstart.v > build/quickstart.log 2>&1 || { cat build/quickstart.log; exit 1; }
+	$(ROCQ) compile -Q ../.. Dynamyc -o build/quickstart.vo quickstart.v > build/quickstart.log 2>&1 || { cat build/quickstart.log; exit 1; }
 	@echo "Quickstart compiled; Rocq output is in build/quickstart.log"
 
 loop: check

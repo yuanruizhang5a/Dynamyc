@@ -1,7 +1,7 @@
 (* SPDX-License-Identifier: LGPL-2.1-only
    Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. *)
 From Stdlib Require Import List Arith Lia String.
-From CyclistRocq.Cyclic Require Import Relations Framework.
+From Dynamyc.Cyclic Require Import Relations Framework.
 
 Import ListNotations.
 Open Scope string_scope.

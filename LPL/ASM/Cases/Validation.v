@@ -2,9 +2,9 @@
    Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. *)
 (** Negative syntax checks, dead ends, failed observations and stutters. *)
 From Stdlib Require Import List ZArith Lia.
-From CyclistRocq.LPL Require Import Signature Rules.
-From CyclistRocq.LPL.ASM Require Import Syntax.
-From CyclistRocq.LPL.ASM Require Import Support.
+From Dynamyc.LPL Require Import Signature Rules.
+From Dynamyc.LPL.ASM Require Import Syntax.
+From Dynamyc.LPL.ASM Require Import Support.
 Import ListNotations.
 Definition unit_eq_dec : forall x y : unit, {x=y}+{x<>y}.
 Proof. decide equality. Defined.

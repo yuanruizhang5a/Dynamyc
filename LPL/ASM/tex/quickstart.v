@@ -2,7 +2,7 @@
    Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. *)
 (** Executable version of the example in usage.tex. *)
 From Stdlib Require Import List.
-From CyclistRocq.LPL.ASM Require Import Support.
+From Dynamyc.LPL.ASM Require Import Support.
 Import ListNotations.
 
 Inductive control := Begin | Finish.

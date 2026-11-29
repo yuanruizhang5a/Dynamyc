@@ -7,7 +7,7 @@
     variables; explicit label components then retain the intermediate states.
     The final atomic leaf proof is valid in every label environment. *)
 From Stdlib Require Import List ZArith.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Definition w := constant_world 0.
 Definition first_update := AssignUpdate 0 (inc x) u0.

@@ -14,8 +14,8 @@
     to compute these semantic minima. *)
 From Stdlib Require Import List Bool Arith Lia Classical_Prop.
 From Stdlib Require Import Logic.ClassicalDescription Logic.ConstructiveEpsilon.
-From CyclistRocq.LPL Require Import Signature Syntax Semantics.
-From CyclistRocq.Cyclic Require Import Framework.
+From Dynamyc.LPL Require Import Signature Syntax Semantics.
+From Dynamyc.Cyclic Require Import Framework.
 Import ListNotations.
 
 Module MakeProgress (S : SIGNATURE).

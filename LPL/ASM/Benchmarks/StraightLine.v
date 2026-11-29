@@ -1,10 +1,10 @@
 (* SPDX-License-Identifier: LGPL-2.1-only
    Licensed under GNU LGPL version 2.1 only; https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html . See LICENSE at repository root. *)
 From Stdlib Require Import List ZArith Lia.
-From CyclistRocq.LPL.ASM.Benchmarks Require Import Support.
-From CyclistRocq.LPL.ASM.Cases Require Import StraightLine.
+From Dynamyc.LPL.ASM.Benchmarks Require Import Support.
+From Dynamyc.LPL.ASM.Cases Require Import StraightLine.
 Import ListNotations.
-Module Case := CyclistRocq.LPL.ASM.Cases.StraightLine.
+Module Case := Dynamyc.LPL.ASM.Cases.StraightLine.
 Module Spec <: Engine.SPEC.
   Definition machine := import_machine (Case.machine).
   Definition ends := terminal_states machine.

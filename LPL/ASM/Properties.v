@@ -5,8 +5,8 @@
     These are the existing LPL semantics throughout: no independent ASM
     semantics, fairness assumption, or infinite-run interpretation is added. *)
 From Stdlib Require Import List Bool Arith.
-From CyclistRocq.LPL Require Import Signature Rules.
-From CyclistRocq.LPL.ASM Require Import Syntax.
+From Dynamyc.LPL Require Import Signature Rules.
+From Dynamyc.LPL.ASM Require Import Syntax.
 Import ListNotations.
 
 Module MakeASMProperties (S : SIGNATURE) (Kernel : KERNEL S).

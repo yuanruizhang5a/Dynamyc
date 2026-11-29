@@ -7,7 +7,7 @@
     suffix has the complementary singleton boundary. These are finite-trace
     facts, not imported laws for infinite temporal streams. *)
 From Stdlib Require Import List ZArith.
-From CyclistRocq.LPL.Benchmarks Require Import Support.
+From Dynamyc.LPL.Benchmarks Require Import Support.
 Import ListNotations Generation Cert.
 Definition s0 := constant_state 0.
 Definition s1 := constant_state 1.
